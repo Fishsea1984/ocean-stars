@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成绩工作台 · 星海之境</title>
+<style>
+:root{
+  --bg:#040b14; --panel:rgba(10,32,52,.72); --line:rgba(139,169,189,.22);
+  --txt:#e8f4ff; --sub:#8ba9bd; --cyan:#00f0ff; --gold:#c9a961;
+  --red:#ff8a8a; --green:#5be3a7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.7;
+  background-image:radial-gradient(circle at 12% 0%,rgba(0,240,255,.10),transparent 52%),
+                   radial-gradient(circle at 90% 6%,rgba(201,169,97,.07),transparent 48%);
+  background-attachment:fixed;}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 20px 90px}
+a{color:var(--cyan);text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:25px;margin:0 0 6px;font-weight:800;
+  background:linear-gradient(94deg,var(--cyan),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--sub);font-size:13px;max-width:720px}
+.lead b{color:var(--gold);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:20px 22px;margin:18px 0;backdrop-filter:blur(14px)}
+.card h2{font-size:16px;margin:0 0 4px;color:var(--cyan);letter-spacing:.5px}
+.card .hint{font-size:12px;color:var(--sub);margin:0 0 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:11.5px;color:var(--sub)}
+input,select{background:rgba(2,11,20,.6);border:1px solid var(--line);border-radius:9px;
+  padding:8px 10px;color:var(--txt);font-size:13px;outline:none;font-family:inherit;min-width:96px}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,.10)}
+input[type=number]{width:92px}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.grid9 .fld{flex-direction:row;align-items:center;justify-content:space-between;
+  background:rgba(2,11,20,.32);border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+.grid9 label{font-size:12.5px;color:var(--txt);min-width:34px}
+.grid9 input{width:78px;text-align:center}
+button{cursor:pointer;font-family:inherit;border-radius:10px;border:1px solid rgba(0,240,255,.38);
+  background:linear-gradient(135deg,rgba(0,240,255,.22),rgba(0,200,255,.12));color:var(--cyan);
+  padding:9px 18px;font-size:13px;font-weight:600;transition:.25s}
+button:hover{background:linear-gradient(135deg,rgba(0,240,255,.36),rgba(0,200,255,.22));box-shadow:0 0 20px rgba(0,240,255,.18)}
+button.ghost{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--sub);font-weight:400}
+button.ghost:hover{color:var(--txt);border-color:var(--sub);box-shadow:none}
+button.warn{border-color:rgba(255,138,138,.35);color:var(--red);background:rgba(255,138,138,.07)}
+.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:860px}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:center;white-space:nowrap}
+th{background:rgba(0,240,255,.11);font-weight:700;font-size:11.5px}
+td.l{text-align:left;font-weight:700}
+.na{color:rgba(139,169,189,.42)}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.del{border:none;background:transparent;color:var(--red);padding:2px 7px;font-size:12px;font-weight:400}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:16px}
+.fig{background:rgba(2,11,20,.42);border:1px solid var(--line);border-radius:14px;padding:10px 10px 6px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:11.5px;color:var(--sub);padding:2px 6px 8px;line-height:1.6}
+.cap b{color:var(--gold);font-weight:600}
+ul.an{margin:6px 0 0;padding-left:20px;font-size:13.5px}
+ul.an li{margin:7px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kv div{background:rgba(2,11,20,.4);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.kv span{display:block;font-size:11px;color:var(--sub)}
+.kv b{font-size:19px;color:var(--cyan)}
+.note{font-size:12px;color:var(--sub);border-left:2px solid var(--gold);padding-left:12px;margin:14px 0 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99999;
+  background:rgba(6,26,42,.96);border:1px solid var(--cyan);border-radius:10px;padding:10px 22px;
+  font-size:13px;color:var(--txt);opacity:0;pointer-events:none;transition:.3s}
+.toast.on{opacity:1}
+/* 密码门 */
+#pwdGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:rgba(2,11,20,.95);backdrop-filter:blur(20px);padding:1.2rem}
+.pwd-box{width:100%;max-width:420px;background:rgba(10,32,52,.86);border:1px solid rgba(0,240,255,.35);
+  border-radius:24px;padding:2.4rem 2rem;text-align:center;box-shadow:0 0 60px rgba(0,240,255,.10)}
+.pwd-badge{width:66px;height:66px;margin:0 auto 1.1rem;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:1.8rem;border:1px solid rgba(0,240,255,.45);background:rgba(0,240,255,.08)}
+.pwd-title{font-family:'Noto Serif SC',serif;font-size:1.35rem;margin-bottom:.55rem}
+.pwd-desc{font-size:.85rem;color:var(--sub);line-height:1.7;margin-bottom:1.5rem}
+.pwd-form{display:flex;flex-direction:column;gap:.75rem}
+.pwd-input{width:100%;background:rgba(2,11,20,.55);border:1px solid var(--line);border-radius:12px;
+  padding:.9rem 1rem;color:var(--txt);font-size:1.05rem;letter-spacing:.3em;text-align:center;outline:none;transition:.3s}
+.pwd-input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,240,255,.10)}
+.pwd-input::placeholder{letter-spacing:normal;color:rgba(232,244,255,.35)}
+.pwd-err{min-height:1.3rem;color:var(--red);font-size:.82rem;margin:.7rem 0 0}
+.pwd-btn{margin-top:.5rem;width:100%;padding:.85rem;border:none;border-radius:12px;
+  background:linear-gradient(135deg,rgba(0,240,255,.3),rgba(0,200,255,.2));color:var(--cyan);
+  border:1px solid rgba(0,240,255,.4);font-size:.95rem;font-weight:600;transition:.3s}
+.pwd-hint{font-size:.72rem;color:var(--sub);opacity:.55;margin-top:.9rem}
+@media(max-width:768px){.charts{grid-template-columns:1fr}.grid9{grid-template-columns:repeat(2,1fr)}.wrap{padding:22px 12px 70px}}
+</style>
+</head>
+<body>
+
+<div id="pwdGate">
+  <div class="pwd-box">
+    <div class="pwd-badge">&#128274;</div>
+    <div class="pwd-title">成绩工作台 &middot; 私密空间</div>
+    <div class="pwd-desc">孩子的成绩档案仅家人可见<br>请输入账号与密码后进入</div>
+    <div class="pwd-form">
+      <input type="text" class="pwd-input" id="pwdUser" placeholder="账号" autocomplete="username">
+      <input type="password" class="pwd-input" id="pwdInput" placeholder="密码" autocomplete="current-password">
+    </div>
+    <div class="pwd-err" id="pwdErr"></div>
+    <button class="pwd-btn" id="pwdBtn">验证访问</button>
+    <div class="pwd-hint">忘记账号或密码请联系管理员</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>成绩工作台</h1>
+      <div class="lead">每次考完，在下面填一次成绩，<b>所有曲线图、明细表和分析会立刻自动重画</b>。
+      数据只保存在你这台设备的浏览器里，<b>请定期点「导出备份」</b>。
+      网站是纯静态页面，录入不会自动改写线上文章；要把新成绩同步进网站文章，导出后把文件发给我即可。</div>
+    </div>
+    <a href="index.html" class="ghost" style="border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:12.5px">← 返回日记</a>
+  </div>
+
+  <div class="card">
+    <h2>① 录入一次成绩</h2>
+    <p class="hint">只填这次<b>实际考了</b>的科目，没考的留空（不会补 0、曲线会直接跨过去）。总分、满分、得分率自动计算。</p>
+    <div class="row">
+      <div class="fld"><label>日期（如 12.3）</label><input id="fDate" placeholder="12.3"></div>
+      <div class="fld"><label>考试类型</label>
+        <select id="fType"><option>周考</option><option>月考</option><option>期中</option><option>期末</option><option>其他</option></select>
+      </div>
+      <div class="fld"><label>班级排名（可空）</label><input type="number" id="fCrank" placeholder="—"></div>
+      <div class="fld"><label>年级排名（可空）</label><input type="number" id="fGrank" placeholder="—"></div>
+    </div>
+    <div class="grid9" id="scoreGrid"></div>
+    <div class="btns">
+      <button id="btnSave">保存这次成绩</button>
+      <span id="preview" style="font-size:12.5px;color:var(--sub);align-self:center"></span>
+    </div>
+    <p class="note" id="ruleNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>② 成绩明细表</h2>
+    <p class="hint">得分率 = 总分 ÷ 满分，用来跨不同满分口径比较。最新一次在最右。</p>
+    <div class="tblwrap" id="tbl"></div>
+  </div>
+
+  <div class="card">
+    <h2>③ 全部曲线图（自动生成）</h2>
+    <p class="hint">共 14 张：整体得分率、卷面总分、年级排名、九科单科、物化生三科、大考九科结构。</p>
+    <div class="charts" id="charts"></div>
+  </div>
+
+  <div class="card">
+    <h2>④ 分析汇总（自动计算）</h2>
+    <div class="kv" id="kvs"></div>
+    <ul class="an" id="analysis"></ul>
+  </div>
+
+  <div class="card">
+    <h2>⑤ 下一步重点学什么（自动排序）</h2>
+    <p class="hint">按各科平均得分率从低到高排，越靠前越该先补。选科为物化生时，史政地只需合格考过关。</p>
+    <div id="focus"></div>
+  </div>
+
+  <div class="card">
+    <h2>数据管理</h2>
+    <p class="hint">数据存在本浏览器（localStorage）。换电脑、清缓存前务必先导出备份。</p>
+    <div class="btns">
+      <button id="btnExport">导出备份 JSON</button>
+      <button class="ghost" id="btnImport">导入 JSON</button>
+      <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+      <button class="ghost" id="btnCopy">复制成绩数据（发给 AI 更新文章）</button>
+      <button class="ghost" id="btnRestore">恢复内置 8 次成绩</button>
+      <button class="warn" id="btnClear">清空全部</button>
+      <button class="ghost" id="btnLock">锁定退出</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 账号门（与日记页同一套：账号明文 + 口令 SHA-256 哈希） ============ */
+const AUTH_USER='admin';
+const AUTH_HASH='148f3ff8b248652af130dac5559308a9eba34c9a3f257a7ff13c1e3fac669284';
+const AUTH_KEY='oceanDiaryUnlocked_v2';
+function sha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var P=Math.pow,M=P(2,32),L='length',i,j,out='';
+  var words=[],bitLen=ascii[L]*8;
+  var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[];
+  var pc=k[L],comp={};
+  for(var c=2;pc<64;c++){if(!comp[c]){for(i=0;i<313;i+=c)comp[i]=c;
+    hash[pc]=(P(c,.5)*M)|0;k[pc++]=(P(c,1/3)*M)|0;}}
+  ascii+='\x80';while(ascii[L]%64-56)ascii+='\x00';
+  for(i=0;i<ascii[L];i++){j=ascii.charCodeAt(i);if(j>>8)return;words[i>>2]|=j<<((3-i%4)*8);}
+  words[words[L]]=(bitLen/M)|0;words[words[L]]=bitLen;
+  for(j=0;j<words[L];){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+    for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]
+        +(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))
+        +w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;}
+    for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0;}
+  for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;
+    out+=((b<16)?0:'')+b.toString(16);}
+  return out;
+}
+(function(){
+  var gate=document.getElementById('pwdGate'),u=document.getElementById('pwdUser'),
+      p=document.getElementById('pwdInput'),e=document.getElementById('pwdErr'),
+      b=document.getElementById('pwdBtn');
+  function go(){
+    if(u.value.trim()===AUTH_USER&&sha256(p.value)===AUTH_HASH){
+      try{localStorage.setItem(AUTH_KEY,'1');}catch(x){}
+      gate.style.display='none';e.textContent='';
+    }else{e.textContent='账号或密码不正确，请再试一次';p.value='';p.focus();}
+  }
+  b.addEventListener('click',go);
+  p.addEventListener('keydown',function(ev){if(ev.key==='Enter')go();});
+  u.addEventListener('keydown',function(ev){if(ev.key==='Enter')p.focus();});
+  var ok=false;try{ok=localStorage.getItem(AUTH_KEY)==='1';}catch(x){}
+  if(ok)gate.style.display='none';else setTimeout(function(){u.focus();},200);
+  window.lockLab=function(){try{localStorage.removeItem(AUTH_KEY);}catch(x){}location.reload();};
+})();
+
+/* ============ 数据 ============ */
+const SUBJ=['语文','数学','英语','物理','化学','生物','政治','历史','地理'];
+const SCOL={'语文':'#00f0ff','数学':'#ff9f6b','英语':'#c9a961','物理':'#ff7b7b',
+  '化学':'#5be3a7','生物':'#7ec8ff','政治':'#b39bff','历史':'#f3a6d0','地理':'#9ad9a0'};
+const TCOL={'周考':'#8ba9bd','月考':'#c9a961','期中':'#00f0ff','期末':'#b39bff','其他':'#8ba9bd'};
+const BIG={'月考':1,'期中':1,'期末':1};
+const CN="Microsoft YaHei,'PingFang SC',sans-serif";
+const STORE='oceanScoreLab_v1';
+
+const DEMO={
+  student:'于子渊',school:'长治太行中学',className:'577班',term:'高一上',selection:'物化生',
+  exams:[
+   {date:'9.5',name:'周考',scores:{'语文':84,'数学':100,'英语':67.5,'物理':77,'化学':100,'生物':91},class_rank:null,grade_rank:null},
+   {date:'9.12',name:'周考',scores:{'语文':85,'数学':58,'英语':60,'地理':82,'政治':85,'历史':63},class_rank:null,grade_rank:null},
+   {date:'9.23',name:'月考',scores:{'语文':100,'数学':119,'英语':98,'物理':75,'化学':98,'生物':77,'地理':91,'政治':54,'历史':75},class_rank:3,grade_rank:116},
+   {date:'10.11',name:'周考',scores:{'语文':66,'数学':76,'英语':71,'物理':75,'化学':95,'生物':91},class_rank:null,grade_rank:null},
+   {date:'10.21',name:'月考',scores:{'语文':104,'数学':79,'英语':89,'物理':55,'化学':99,'生物':72,'地理':78,'政治':59,'历史':78},class_rank:23,grade_rank:361},
+   {date:'10.31',name:'周考',scores:{'语文':72,'数学':70,'英语':61,'政治':71,'历史':74},class_rank:null,grade_rank:null},
+   {date:'11.8',name:'周考',scores:{'语文':70,'数学':73,'英语':62,'物理':77,'化学':76,'生物':82},class_rank:null,grade_rank:null},
+   {date:'11.19',name:'期中',scores:{'语文':102.5,'数学':104,'英语':117.5,'物理':66,'化学':87,'生物':84,'地理':78,'政治':68,'历史':60},class_rank:11,grade_rank:214}
+  ]
+};
+function subjFull(name,s){return (BIG[name]&&(s==='语文'||s==='数学'||s==='英语'))?150:100;}
+function calc(e){
+  var total=0,full=0;
+  SUBJ.forEach(function(s){var v=e.scores[s];if(v!==undefined&&v!==null&&v!==''){
+    total+=Number(v);full+=subjFull(e.name,s);}});
+  e.total=total;e.full=full;e.rate=full?total/full*100:0;
+  e.byRate={};SUBJ.forEach(function(s){var v=e.scores[s];
+    e.byRate[s]=(v!==undefined&&v!==null&&v!=='')?Number(v)/subjFull(e.name,s)*100:null;});
+  return e;
+}
+function load(){try{var s=localStorage.getItem(STORE);if(s)return JSON.parse(s);}catch(x){}
+  return JSON.parse(JSON.stringify(DEMO));}
+function save(d){try{localStorage.setItem(STORE,JSON.stringify(d));}catch(x){toast('保存失败：存储空间不足');}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fx(v,n){return (v===null||v===undefined||isNaN(v))?'—':Number(v).toFixed(n===undefined?1:n);}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on');},2200);}
+var D=load();D.exams.forEach(calc);
+
+/* ============ SVG 绘图 ============ */
+function chart(cfg){
+  var W=780,H=390,L=62,R=W-24,T=56,B=H-62;
+  var n=cfg.labels.length, ylo=cfg.ylo, yhi=cfg.yhi;
+  var xp=function(i){return n<=1?(L+R)/2:L+(R-L)*i/(n-1);};
+  var yp=function(v){var t=(v-ylo)/(yhi-ylo);return cfg.invert?(T+(B-T)*t):(B-(B-T)*t);};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img">';
+  s+='<rect width="'+W+'" height="'+H+'" rx="12" fill="#071625"/>';
+  s+='<text x="'+L+'" y="30" fill="#e8f4ff" font-family="'+CN+'" font-size="15" font-weight="700">'+esc(cfg.title)+'</text>';
+  s+='<text x="'+L+'" y="47" fill="#8ba9bd" font-family="'+CN+'" font-size="10.5">'+esc(cfg.note||'')+'</text>';
+  (cfg.ticks||[]).forEach(function(t){
+    var y=yp(t);
+    s+='<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+R+'" y2="'+y.toFixed(1)+'" stroke="rgba(139,169,189,.16)" stroke-width="1"/>';
+    s+='<text x="'+(L-8)+'" y="'+(y+4).toFixed(1)+'" fill="#8ba9bd" font-family="'+CN+'" font-size="10" text-anchor="end">'+esc(t)+'</text>';
+  });
+  s+='<line x1="'+L+'" y1="'+B+'" x2="'+R+'" y2="'+B+'" stroke="rgba(139,169,189,.4)"/>';
+  var step=Math.ceil(n/9);
+  for(var i=0;i<n;i++){
+    var x=xp(i),lb=cfg.labels[i];
+    if(i%step===0||i===n-1){
+      s+='<text x="'+x.toFixed(1)+'" y="'+(B+20)+'" fill="#e8f4ff" font-family="'+CN+'" font-size="10.5" text-anchor="middle">'+esc(lb.d)+'</text>';
+      s+='<text x="'+x.toFixed(1)+'" y="'+(B+35)+'" fill="'+(TCOL[lb.t]||'#8ba9bd')+'" font-family="'+CN+'" font-size="9" text-anchor="middle">'+esc(lb.t+(cfg.types?' '+cfg.types[i]:''))+'</text>';
+    }
+  }
+  /* 收集标签点，做避让 */
+  var marks=[];
+  cfg.series.forEach(function(se,si){
+    var ids=[];se.vals.forEach(function(v,i){if(v!==null&&v!==undefined)ids.push(i);});
+    if(ids.length>1){
+      var pts=ids.map(function(i){return xp(i).toFixed(1)+','+yp(se.vals[i]).toFixed(1);}).join(' ');
+      s+='<polyline points="'+pts+'" fill="none" stroke="'+se.color+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    ids.forEach(function(i,k){
+      var v=se.vals[i],x=xp(i),y=yp(v);
+      s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.2" fill="#071625" stroke="'+se.color+'" stroke-width="2"/>';
+      var valley=true;
+      if(k>0&&se.vals[ids[k-1]]<=v)valley=false;
+      if(k<ids.length-1&&se.vals[ids[k+1]]<=v)valley=false;
+      var txt=(se.raws&&se.raws[i]!==undefined&&se.raws[i]!==null)?se.raws[i]:fx(v,0);
+      marks.push({x:x,y:y,txt:txt,color:se.color,valley:valley,g:i});
+    });
+  });
+  /* 按 x 分组，纵向避让 */
+  var groups={};
+  marks.forEach(function(m){var key=Math.round(m.x/2);(groups[key]=groups[key]||[]).push(m);});
+  Object.keys(groups).forEach(function(k){
+    var g=groups[k].sort(function(a,b){return a.y-b.y;});
+    var last=-999;
+    g.forEach(function(m){
+      var dy=m.valley?20:-12;
+      var ty=m.y+dy;
+      if(ty-last<17)ty=last+17;
+      if(ty>T+8&&ty<B+34){m.ty=ty;last=ty;}else{m.ty=m.y-12;last=m.ty;}
+    });
+  });
+  marks.forEach(function(m){
+    var w=String(m.txt).length*6.6+8;
+    var cx=Math.max(L+2,Math.min(R-w/2-2,m.x));
+    s+='<rect x="'+(cx-w/2).toFixed(1)+'" y="'+(m.ty-11).toFixed(1)+'" width="'+w.toFixed(1)+'" height="15" rx="4" fill="#071625" opacity=".92"/>';
+    s+='<text x="'+cx.toFixed(1)+'" y="'+m.ty.toFixed(1)+'" fill="'+m.color+'" font-family="'+CN+'" font-size="10.5" font-weight="700" text-anchor="middle">'+esc(m.txt)+'</text>';
+  });
+  /* 图例 */
+  if(cfg.series.length>1){
+    var lx=R-8;
+    for(var z=cfg.series.length-1;z>=0;z--){
+      var se2=cfg.series[z],tw=se2.name.length*11+24;
+      s+='<rect x="'+(lx-tw)+'" y="'+(T-20)+'" width="'+tw+'" height="17" rx="5" fill="#071625" opacity=".8"/>';
+      s+='<circle cx="'+(lx-tw+9)+'" cy="'+(T-11.5)+'" r="3.4" fill="'+se2.color+'"/>';
+      s+='<text x="'+(lx-tw+16)+'" y="'+(T-8)+'" fill="'+se2.color+'" font-family="'+CN+'" font-size="10">'+esc(se2.name)+'</text>';
+      lx-=tw+6;
+    }
+  }
+  s+='</svg>';
+  return s;
+}
+function fig(title,svg,cap){
+  return '<div class="fig">'+svg+'<div class="cap">'+cap+'</div></div>';
+}
+function rateArr(fn){return D.exams.map(fn);}
+function labels(){return D.exams.map(function(e){return {d:e.date,t:e.name};});}
+
+function drawCharts(){
+  var E=D.exams,n=E.length,out=[];
+  var lab=labels();
+  var rates=E.map(function(e){return e.rate;});
+  var mx=Math.max.apply(null,rates),mn=Math.min.apply(null,rates);
+  var hi=Math.min(105,Math.floor(mx/10)*10+15),lo=Math.max(0,Math.floor(mn/10)*10-10);
+  var rk=[];for(var i=lo;i<=hi;i+=10)rk.push(i);
+
+  /* 1 整体得分率 */
+  out.push(fig('整体得分率',chart({
+    labels:lab,series:[{name:'得分率',color:'#00f0ff',vals:rates,raws:rates.map(function(v){return fx(v,1)+'%';})}],
+    ylo:lo,yhi:hi,ticks:rk,note:'跨不同满分口径的可比指标｜虚线以上为高位区',
+    title:'图 1　八次考试整体得分率'}),
+    '最高 <b>'+fx(mx,1)+'%</b>（'+E[rates.indexOf(mx)].date+'），最低 <b>'+fx(mn,1)+'%</b>（'+E[rates.indexOf(mn)].date+'）。'));
+
+  /* 2 卷面总分 */
+  var tots=E.map(function(e){return e.total;});
+  var tmax=Math.max.apply(null,tots),thi=Math.ceil((tmax+60)/100)*100;
+  var tt=[];for(var q=0;q<=thi;q+=Math.max(100,Math.round(thi/5/50)*50))tt.push(q);
+  out.push(fig('卷面总分',chart({
+    labels:lab,series:[{name:'总分',color:'#c9a961',vals:tots,raws:tots.map(function(v){return String(v);})}],
+    ylo:0,yhi:thi,ticks:tt,title:'图 2　卷面总分（满分标在横轴）',
+    note:'满分不同，不可直接比高低｜点上数字为原始总分',
+    types:E.map(function(e){return String(e.full);})}),
+    '周考 500/600、月考与期中 1050，<b>分数下降不等于退步</b>，要看得分率与位次。'));
+
+  /* 3 年级排名 */
+  var gr=E.map(function(e){return e.grade_rank;});
+  var has=gr.filter(function(v){return v!==null;});
+  if(has.length){
+    var gmax=Math.max.apply(null,has),ghi=Math.ceil((gmax+40)/50)*50;
+    var gt=[];for(var q2=0;q2<=ghi;q2+=Math.max(50,Math.round(ghi/5/50)*50))gt.push(q2);
+    out.push(fig('年级排名',chart({
+      labels:lab,series:[{name:'年级名次',color:'#5be3a7',vals:gr,raws:gr.map(function(v){return v===null?null:String(v);})}],
+      ylo:0,yhi:ghi,ticks:gt,invert:true,title:'图 3　年级名次（越靠上越好）',
+      note:'只有大考公布年级名次｜约 800 人/年级'}),
+      '已公布名次：<b>'+E.map(function(e){return e.grade_rank!==null?e.date+' '+e.grade_rank+'名':null;}).filter(Boolean).join(' → ')+'</b>。位次是最硬的指标。'));
+  }else{
+    out.push(fig('年级排名',chart({labels:lab,series:[{name:'年级名次',color:'#5be3a7',vals:gr}],
+      ylo:0,yhi:400,ticks:[0,100,200,300,400],invert:true,title:'图 3　年级名次',note:'尚未录入年级名次'}),'录入年级名次后这里会自动画出位次曲线。'));
+  }
+
+  /* 4-12 九科 */
+  SUBJ.forEach(function(s,idx){
+    var vals=E.map(function(e){return e.byRate[s];});
+    var raws=E.map(function(e){return e.scores[s]===undefined?null:String(e.scores[s]);});
+    var vv=vals.filter(function(v){return v!==null;});
+    if(!vv.length){out.push(fig(s,chart({labels:lab,series:[{name:s,color:SCOL[s],vals:[]}],ylo:0,yhi:100,
+      ticks:[0,25,50,75,100],title:'图 '+(idx+4)+'　'+s,note:'暂无成绩'}),'暂无'+s+'成绩。'));return;}
+    var vmax=Math.max.apply(null,vv),vhi=Math.min(105,Math.floor(vmax/10)*10+15);
+    var vt=[0,20,40,60,80,100];
+    out.push(fig(s,chart({
+      labels:lab,series:[{name:s+' 得分率',color:SCOL[s],vals:vals,raws:raws}],
+      ylo:0,yhi:vhi,ticks:vt.filter(function(v){return v<=vhi;}),
+      title:'图 '+(idx+4)+'　'+s+' 得分率',note:'点上数字为原始分｜未考的场次直接跨过连线'}),
+      smallCap(s,vals,vv)));
+  });
+
+  /* 13 物化生 */
+  var wlh=['物理','化学','生物'].map(function(s){return {name:s,color:SCOL[s],
+    vals:E.map(function(e){return e.byRate[s];}),raws:E.map(function(e){return e.scores[s]===undefined?null:String(e.scores[s]);})};});
+  out.push(fig('物化生',chart({labels:lab,series:wlh,ylo:40,yhi:105,ticks:[40,60,80,100],
+    title:'图 13　物化生三科走势',note:'物理按原始分计入高考，化学/生物按等级赋分'}),
+    '<b>选科物化生</b>：专业覆盖率最高；物理是原始分硬拼科目，化学生物看全省位次赋分。'));
+
+  /* 14 大考九科结构（横向条形） */
+  var bigs=E.filter(function(e){return BIG[e.name];});
+  var last=bigs.length?bigs[bigs.length-1]:(E.length?E[E.length-1]:null);
+  out.push(fig('结构',bars(last),'最近一次大考（<b>'+(last?esc(last.date)+' '+esc(last.name):'—')+'</b>）九科得分率横向对比，短板一眼可见。'));
+
+  document.getElementById('charts').innerHTML=out.join('');
+}
+function smallCap(s,vals,vv){
+  var avg=vv.reduce(function(a,b){return a+b;},0)/vv.length;
+  var mx=Math.max.apply(null,vv),mn=Math.min.apply(null,vv);
+  return '平均 <b>'+fx(avg,1)+'%</b>，最高 '+fx(mx,1)+'%、最低 '+fx(mn,1)+'%，波动 '+(mx-mn).toFixed(1)+' 个百分点。';
+}
+function bars(e){
+  var W=780,rowH=30,H=56+9*rowH+16,L=76,R=W-90;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+  s+='<rect width="'+W+'" height="'+H+'" rx="12" fill="#071625"/>';
+  s+='<text x="20" y="30" fill="#e8f4ff" font-family="'+CN+'" font-size="15" font-weight="700">图 14　九科结构（最近一次大考）</text>';
+  s+='<text x="20" y="47" fill="#8ba9bd" font-family="'+CN+'" font-size="10.5">横条为得分率，右侧为原始分</text>';
+  [0,25,50,75,100].forEach(function(t){
+    var x=L+(R-L)*t/100;
+    s+='<line x1="'+x+'" y1="52" x2="'+x+'" y2="'+(52+9*rowH)+'" stroke="rgba(139,169,189,.16)"/>';
+    s+='<text x="'+x+'" y="'+(52+9*rowH+13)+'" fill="#8ba9bd" font-family="'+CN+'" font-size="9" text-anchor="middle">'+t+'%</text>';
+  });
+  if(!e){s+='<text x="20" y="90" fill="#8ba9bd" font-family="'+CN+'" font-size="12">暂无成绩</text></svg>';return s;}
+  var list=SUBJ.map(function(k){return {k:k,v:e.byRate[k],raw:e.scores[k]};})
+               .sort(function(a,b){return (b.v||0)-(a.v||0);});
+  list.forEach(function(it,i){
+    var y=58+i*rowH, v=it.v||0, w=(R-L)*v/100;
+    var col=SCOL[it.k];
+    s+='<text x="'+(L-8)+'" y="'+(y+16)+'" fill="#e8f4ff" font-family="'+CN+'" font-size="11.5" text-anchor="end">'+esc(it.k)+'</text>';
+    s+='<rect x="'+L+'" y="'+(y+4)+'" width="'+(R-L)+'" height="17" rx="4" fill="rgba(139,169,189,.08)"/>';
+    if(w>0)s+='<rect x="'+L+'" y="'+(y+4)+'" width="'+w.toFixed(1)+'" height="17" rx="4" fill="'+col+'" opacity=".72"/>';
+    s+='<text x="'+(R+8)+'" y="'+(y+17)+'" fill="'+col+'" font-family="'+CN+'" font-size="11" font-weight="700">'+
+       (it.raw===undefined?'—':esc(it.raw))+' / '+fx(v,1)+'%</text>';
+  });
+  return s+'</svg>';
+}
+
+/* ============ 明细表 ============ */
+function drawTable(){
+  var E=D.exams;
+  var h='<table><tr><th>项目</th>'+E.map(function(e,i){return '<th>'+esc(e.date)+'<br><span style="font-size:10px;color:'+(TCOL[e.name]||'#8ba9bd')+'">'+esc(e.name)+'</span></th>';}).join('')+'<th>操作</th></tr>';
+  function row(label,fn,cls){
+    return '<tr><td class="l">'+label+'</td>'+E.map(function(e){return '<td class="'+(cls||'')+'">'+fn(e)+'</td>';}).join('')+'<td></td></tr>';
+  }
+  h+=row('满分',function(e){return e.full;});
+  h+=row('总分',function(e){return '<b>'+e.total+'</b>';});
+  h+=row('得分率',function(e){return fx(e.rate,1)+'%';},'pos');
+  h+=row('班级名次',function(e){return e.class_rank===null?'<span class="na">—</span>':e.class_rank;});
+  h+=row('年级名次',function(e){return e.grade_rank===null?'<span class="na">—</span>':e.grade_rank;});
+  SUBJ.forEach(function(s){
+    h+='<tr><td class="l">'+s+'</td>'+E.map(function(e){
+      return e.scores[s]===undefined?'<td class="na">—</td>':
+        '<td>'+e.scores[s]+'<span style="color:#8ba9bd;font-size:10px"> ('+fx(e.byRate[s],0)+'%)</span></td>';
+    }).join('')+'<td></td></tr>';
+  });
+  h+='<tr><td class="l">删除</td>'+E.map(function(e,i){return '<td><button class="del" data-i="'+i+'">×</button></td>';}).join('')+'<td></td></tr>';
+  h+='</table>';
+  var t=document.getElementById('tbl');t.innerHTML=h;
+  t.querySelectorAll('.del').forEach(function(b){b.addEventListener('click',function(){
+    var i=Number(b.getAttribute('data-i'));
+    if(confirm('确定删除 '+D.exams[i].date+' '+D.exams[i].name+' 这次成绩？')){
+      D.exams.splice(i,1);save(D);renderAll();toast('已删除，图表已重画');}
+  });});
+}
+
+/* ============ 分析汇总 ============ */
+function drawAnalysis(){
+  var E=D.exams;if(!E.length){document.getElementById('analysis').innerHTML='<li>还没有成绩，先在上面录入一次。</li>';return;}
+  var rates=E.map(function(e){return e.rate;});
+  var mx=Math.max.apply(null,rates),mn=Math.min.apply(null,rates);
+  var avg=rates.reduce(function(a,b){return a+b;},0)/rates.length;
+  var lastE=E[E.length-1];
+  var ranks=E.filter(function(e){return e.grade_rank!==null;});
+  document.getElementById('kvs').innerHTML=
+    '<div><span>已记录考试</span><b>'+E.length+' 次</b></div>'+
+    '<div><span>最新得分率</span><b>'+fx(lastE.rate,1)+'%</b></div>'+
+    '<div><span>平均得分率</span><b>'+fx(avg,1)+'%</b></div>'+
+    '<div><span>波动区间</span><b>'+fx(mn,0)+'–'+fx(mx,0)+'%</b></div>'+
+    '<div><span>最新年级名次</span><b>'+(ranks.length?ranks[ranks.length-1].grade_rank+' 名':'未公布')+'</b></div>';
+  var li=[];
+  li.push('整体在 <b>'+fx(mn,1)+'% – '+fx(mx,1)+'%</b> 区间震荡，平均 '+fx(avg,1)+
+    '%。周考只考 5–6 科、月考与期中九科全考，<b>分数高低有一半是科目数造成的</b>，别只看总分。');
+  if(ranks.length>1){
+    var rs=ranks.map(function(e){return e.date+' '+e.grade_rank+'名';}).join(' → ');
+    var first=ranks[0].grade_rank,last=ranks[ranks.length-1].grade_rank;
+    li.push('已公布的年级位次：<b>'+rs+'</b>。'+(last<first?'相比首次前进 '+(first-last)+' 名。':'相比首次后退 '+(last-first)+' 名。')+
+      '按年级约 800 人算，最近约在前 '+fx(last/800*100,1)+'%。<b>位次比分数更能说明问题</b>。');
+  }else li.push('还没有足够的年级名次数据。大考公布后把名次填进来，这里会自动生成位次曲线。');
+  /* 各科统计 */
+  var stat=SUBJ.map(function(s){
+    var v=E.map(function(e){return e.byRate[s];}).filter(function(x){return x!==null;});
+    if(!v.length)return null;
+    return {s:s,n:v.length,avg:v.reduce(function(a,b){return a+b;},0)/v.length,
+      mx:Math.max.apply(null,v),mn:Math.min.apply(null,v)};
+  }).filter(Boolean).sort(function(a,b){return b.avg-a.avg;});
+  if(stat.length){
+    li.push('按平均得分率，<b>最强三科</b>：'+stat.slice(0,3).map(function(x){return x.s+' '+fx(x.avg,1)+'%';}).join('、')+
+      '；<b>最弱三科</b>：'+stat.slice(-3).reverse().map(function(x){return x.s+' '+fx(x.avg,1)+'%';}).join('、')+'。');
+    var swing=stat.slice().sort(function(a,b){return (b.mx-b.mn)-(a.mx-a.mn);})[0];
+    li.push('<b>'+swing.s+'</b> 波动最大（'+fx(swing.mx,0)+'% ↔ '+fx(swing.mn,0)+'%，差 '+(swing.mx-swing.mn).toFixed(1)+
+      ' 个百分点），是总分不稳的主要来源，优先查这科的错题类型。');
+  }
+  /* 与上一次比 */
+  if(E.length>1){
+    var a=E[E.length-2],b=lastE,ups=[],downs=[];
+    SUBJ.forEach(function(s){
+      if(a.byRate[s]!==null&&b.byRate[s]!==null){
+        var d=b.byRate[s]-a.byRate[s];
+        if(d>=8)ups.push(s+' +'+d.toFixed(0)+'pt');
+        if(d<=-8)downs.push(s+' '+d.toFixed(0)+'pt');
+      }
+    });
+    if(ups.length||downs.length)
+      li.push('与上一次（'+esc(a.date)+'）比：'+(ups.length?'<span class="pos">进步 '+ups.join('、')+'</span>':'')+
+        (ups.length&&downs.length?'；':'')+(downs.length?'<span class="neg">退步 '+downs.join('、')+'</span>':'')+'。');
+  }
+  li.push('选科 <b>物化生</b>：专业覆盖率约 96.7%，理工农医不受限；史政地只作合格考。'+
+    '化学、生物是<b>等级赋分</b>，卷面分不等于最终分，真正要比的是全省位次。');
+  document.getElementById('analysis').innerHTML=li.map(function(x){return '<li>'+x+'</li>';}).join('');
+}
+function drawFocus(){
+  var E=D.exams;if(!E.length){document.getElementById('focus').innerHTML='';return;}
+  var stat=SUBJ.map(function(s){
+    var v=E.map(function(e){return e.byRate[s];}).filter(function(x){return x!==null;});
+    if(!v.length)return null;
+    return {s:s,avg:v.reduce(function(a,b){return a+b;},0)/v.length,n:v.length};
+  }).filter(Boolean).sort(function(a,b){return a.avg-b.avg;});
+  var ADVICE={
+    '语文':'作文结构 + 古诗文默写是稳定提分点，每天 20 分钟积累，别指望突击。',
+    '数学':'按错题类型归类（函数/几何/概率），每周固定两套限时训练，先保基础题满分。',
+    '英语':'词汇与完形是根，每天 15 分钟听力 + 一篇阅读，稳住手感比刷难题有效。',
+    '物理':'原始分计入高考、没有赋分保护。回到受力分析/运动过程建模，把课本例题逐题讲通。',
+    '化学':'卷面已高位，重点转向保住赋分位次：方程式、实验题规范作答别丢步骤分。',
+    '生物':'回归课本黑体字与实验设计，遗传题按「先判显隐→再定基因型」固定流程练。',
+    '政治':'合格考过关即可，考前两周集中背框架，不必投入正课时间。',
+    '历史':'合格考过关即可，按时间轴串一遍重大事件即可。',
+    '地理':'合格考过关即可，重点记地图与基本原理。'
+  };
+  var h='<div class="tblwrap"><table style="min-width:640px"><tr><th>优先级</th><th>科目</th><th>平均得分率</th><th>建议动作</th></tr>';
+  stat.forEach(function(x,i){
+    var exempt=(x.s==='政治'||x.s==='历史'||x.s==='地理');
+    h+='<tr><td><b>'+(i+1)+'</b></td><td class="l">'+x.s+(exempt?' <span style="color:#8ba9bd;font-size:10px">不计高考</span>':'')+
+      '</td><td>'+fx(x.avg,1)+'%（'+x.n+'次）</td><td style="text-align:left;white-space:normal">'+ADVICE[x.s]+'</td></tr>';
+  });
+  h+='</table></div>';
+  h+='<p class="note">排序只按卷面得分率。化学、生物是赋分科目，卷面高低会被位次重新映射；'+
+     '若能提供单科校次，强弱判断会更准。高一上先稳住习惯与节奏，不必过早押题型。</p>';
+  document.getElementById('focus').innerHTML=h;
+}
+
+/* ============ 录入表单 ============ */
+function buildGrid(){
+  document.getElementById('scoreGrid').innerHTML=SUBJ.map(function(s,i){
+    return '<div class="fld"><label>'+s+'</label><input type="number" step="0.5" min="0" id="fs'+i+'" placeholder="未考"></div>';
+  }).join('');
+  document.getElementById('ruleNote').textContent=
+    '计分规则：月考 / 期中 / 期末 —— 语数英各 150 分、其余六科各 100 分（九科全考满分 1050）；周考 —— 所有科目各 100 分，满分 = 实际考的科目数 × 100。留空即视为本次未考。';
+}
+function readForm(){
+  var e={date:document.getElementById('fDate').value.trim(),name:document.getElementById('fType').value,scores:{}};
+  SUBJ.forEach(function(s,i){var v=document.getElementById('fs'+i).value.trim();if(v!=='')e.scores[s]=Number(v);});
+  var cr=document.getElementById('fCrank').value.trim(),gr=document.getElementById('fGrank').value.trim();
+  e.class_rank=cr===''?null:Number(cr);e.grade_rank=gr===''?null:Number(gr);
+  return e;
+}
+function refreshPreview(){
+  var e=readForm();calc(e);
+  document.getElementById('preview').textContent=Object.keys(e.scores).length?
+    ('预计 总分 '+e.total+' / '+e.full+' ＝ '+fx(e.rate,1)+'%'):'填了分数后这里会显示自动算出的总分与得分率';
+}
+function clearForm(){
+  ['fDate','fCrank','fGrank'].forEach(function(id){document.getElementById(id).value='';});
+  SUBJ.forEach(function(s,i){document.getElementById('fs'+i).value='';});
+  refreshPreview();
+}
+buildGrid();
+document.getElementById('btnSave').addEventListener('click',function(){
+  var e=readForm();
+  if(!e.date){toast('请填日期，如 12.3');return;}
+  if(!Object.keys(e.scores).length){toast('至少填一科分数');return;}
+  calc(e);D.exams.push(e);save(D);clearForm();renderAll();toast('已保存，14 张图与分析已自动重画');
+});
+['fDate','fCrank','fGrank'].forEach(function(id){document.getElementById(id).addEventListener('input',refreshPreview);});
+SUBJ.forEach(function(s,i){document.getElementById('fs'+i).addEventListener('input',refreshPreview);});
+
+/* ============ 数据管理 ============ */
+document.getElementById('btnExport').addEventListener('click',function(){
+  var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='于子渊成绩_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1500);toast('备份已下载');
+});
+document.getElementById('btnImport').addEventListener('click',function(){document.getElementById('fileIn').click();});
+document.getElementById('fileIn').addEventListener('change',function(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){try{var d=JSON.parse(r.result);
+    if(!d.exams||!Array.isArray(d.exams))throw 0;
+    D=d;D.exams.forEach(calc);save(D);renderAll();toast('导入成功，共 '+D.exams.length+' 次考试');
+  }catch(x){toast('文件格式不对，请选择本页导出的 JSON');}};
+  r.readAsText(f,'utf-8');ev.target.value='';
+});
+document.getElementById('btnCopy').addEventListener('click',function(){
+  var txt='请更新星海之境网站日记的于子渊成绩档案，新增/全量成绩如下：\n\n'+JSON.stringify(D,null,2)+
+    '\n\n请重新生成 14 张曲线图、明细表与分析，更新文章后推送 GitHub。';
+  function ok(){toast('已复制，粘贴发给我即可');}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fallback);
+  else fallback();
+  function fallback(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);
+    t.select();try{document.execCommand('copy');ok();}catch(x){toast('复制失败，请改用「导出备份 JSON」');}
+    document.body.removeChild(t);}
+});
+document.getElementById('btnRestore').addEventListener('click',function(){
+  if(confirm('恢复内置的 8 次成绩？当前录入的数据会被覆盖（建议先导出备份）。')){
+    D=JSON.parse(JSON.stringify(DEMO));D.exams.forEach(calc);save(D);renderAll();toast('已恢复内置 8 次成绩');}
+});
+document.getElementById('btnClear').addEventListener('click',function(){
+  if(confirm('清空全部成绩？此操作不可撤销，建议先导出备份。')){
+    D.exams=[];save(D);renderAll();toast('已清空');}
+});
+document.getElementById('btnLock').addEventListener('click',function(){
+  try{localStorage.removeItem(AUTH_KEY);}catch(x){}location.reload();
+});
+
+/* ============ 总渲染 ============ */
+function renderAll(){drawTable();drawCharts();drawAnalysis();drawFocus();}
+refreshPreview();renderAll();
+</script>
+</body>
+</html>

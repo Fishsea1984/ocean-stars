@@ -444,6 +444,22 @@ input[type="file"] {
   justify-content: flex-end;
 }
 
+/* ===== 私密日记密码门 ===== */
+#pwdGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(2,11,20,.94);backdrop-filter:blur(20px);padding:1.2rem;}
+.pwd-box{width:100%;max-width:420px;background:var(--glass-bg);border:1px solid rgba(0,240,255,.35);border-radius:24px;padding:2.4rem 2rem;text-align:center;box-shadow:var(--accent-glow);animation:fadeUp .45s ease;}
+.pwd-badge{width:66px;height:66px;margin:0 auto 1.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:1px solid rgba(0,240,255,.45);background:rgba(0,240,255,.08);}
+.pwd-title{font-family:'Noto Serif SC',serif;font-size:1.35rem;color:var(--text-primary);margin-bottom:.55rem;}
+.pwd-desc{font-size:.85rem;color:var(--text-secondary);line-height:1.7;margin-bottom:1.5rem;}
+.pwd-input{width:100%;background:rgba(2,11,20,.55);border:1px solid var(--glass-border-strong);border-radius:12px;padding:.9rem 1rem;color:var(--text-primary);font-size:1.05rem;letter-spacing:.3em;text-align:center;outline:none;transition:.3s;font-family:'Noto Sans SC',sans-serif;}
+.pwd-input:focus{border-color:var(--bioluminescent);box-shadow:0 0 0 4px rgba(0,240,255,.1);}
+.pwd-input::placeholder{letter-spacing:normal;color:rgba(232,244,255,.35);}
+.pwd-form{display:flex;flex-direction:column;gap:.75rem;}
+.pwd-err{min-height:1.3rem;color:#ff8a8a;font-size:.82rem;margin:.7rem 0 0;}
+.pwd-btn{margin-top:.5rem;width:100%;padding:.85rem;border:none;border-radius:12px;background:linear-gradient(135deg,rgba(0,240,255,.3),rgba(0,200,255,.2));color:var(--bioluminescent);border:1px solid rgba(0,240,255,.4);font-size:.95rem;font-weight:600;cursor:pointer;transition:.3s;font-family:'Noto Sans SC',sans-serif;}
+.pwd-btn:hover{background:linear-gradient(135deg,rgba(0,240,255,.45),rgba(0,200,255,.3));box-shadow:0 0 24px rgba(0,240,255,.25);}
+.pwd-hint{font-size:.72rem;color:var(--text-secondary);opacity:.55;margin-top:.9rem;}
+@media(max-width:768px){.pwd-box{padding:1.8rem 1.3rem;}}
+
 /* 响应式 */
 @media (max-width: 768px) {
   .diary-grid { grid-template-columns: 1fr; }
@@ -452,6 +468,21 @@ input[type="file"] {
 </style>
 </head>
 <body>
+<!-- 私密日记密码门 -->
+<div id="pwdGate">
+  <div class="pwd-box">
+    <div class="pwd-badge">&#128274;</div>
+    <div class="pwd-title">星海日记 &middot; 私密空间</div>
+    <div class="pwd-desc">这里珍藏着家人的成长与回忆<br>请输入账号与密码后阅读</div>
+    <div class="pwd-form">
+      <input type="text" class="pwd-input" id="pwdUser" placeholder="账号" autocomplete="username">
+      <input type="password" class="pwd-input" id="pwdInput" placeholder="密码" autocomplete="current-password">
+    </div>
+    <div class="pwd-err" id="pwdErr"></div>
+    <button class="pwd-btn" id="pwdBtn">验证访问</button>
+    <div class="pwd-hint">忘记账号或密码请联系管理员</div>
+  </div>
+</div>
 <canvas id="universe"></canvas>
 <div class="ocean-gradient"></div>
 <div class="water-ripple"></div>
@@ -480,6 +511,7 @@ input[type="file"] {
     <span class="page-hero-label">Ocean Diary</span>
     <h1 class="page-hero-title" id="adminTrigger" style="cursor:pointer;user-select:none;">📖 星海日记本</h1>
     <p class="page-hero-desc">记录灵感、保存回忆，文字、图片、视频皆可珍藏</p>
+    <p style="margin:14px 0 0;"><a href="score-lab.html" style="display:inline-block;padding:9px 22px;border:1px solid rgba(201,169,97,.5);border-radius:11px;background:rgba(201,169,97,.10);color:#c9a961;font-size:.9rem;font-weight:600;">📊 成绩工作台 · 录入成绩自动生成曲线图</a></p>
   </div>
 
   <!-- 日记列表 -->
@@ -542,11 +574,98 @@ input[type="file"] {
   <footer>
     <p class="footer-text">星海之境 | Ocean of Stars</p>
     <p class="footer-text">在星空与海洋的交汇处，遇见无限可能</p>
+    <p class="footer-text" style="cursor:pointer;opacity:.7;" onclick="lockDiary()" title="重新锁定日记">&#128274; 锁定日记</p>
   </footer>
 </div>
 
 <script src="../js/main.js"></script>
 <script>
+// ===== 私密日记账号门（账号 + 密码哈希校验）=====
+// 校验说明：账号明文比对，密码只存 SHA-256 哈希，源码不含明文口令。
+// 如需改账号/密码：改 DIARY_USER，并用 sha256(新口令) 的结果替换 DIARY_PWD_HASH。
+const DIARY_USER = 'admin';
+const DIARY_PWD_HASH = '148f3ff8b248652af130dac5559308a9eba34c9a3f257a7ff13c1e3fac669284';
+const DIARY_UNLOCK_KEY = 'oceanDiaryUnlocked_v2';
+// 轻量 SHA-256（纯前端，返回小写十六进制）
+function diarySha256(ascii) {
+  function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+  var P = Math.pow, M = P(2, 32), L = 'length', i, j, out = '';
+  var words = [], bitLen = ascii[L] * 8;
+  var hash = diarySha256.h = diarySha256.h || [];
+  var k = diarySha256.k = diarySha256.k || [];
+  var pc = k[L], comp = {};
+  for (var c = 2; pc < 64; c++) {
+    if (!comp[c]) {
+      for (i = 0; i < 313; i += c) comp[i] = c;
+      hash[pc] = (P(c, .5) * M) | 0;
+      k[pc++] = (P(c, 1/3) * M) | 0;
+    }
+  }
+  ascii += '\x80';
+  while (ascii[L] % 64 - 56) ascii += '\x00';
+  for (i = 0; i < ascii[L]; i++) {
+    j = ascii.charCodeAt(i);
+    if (j >> 8) return;
+    words[i >> 2] |= j << ((3 - i % 4) * 8);
+  }
+  words[words[L]] = (bitLen / M) | 0;
+  words[words[L]] = bitLen;
+  for (j = 0; j < words[L];) {
+    var w = words.slice(j, j += 16), old = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      var w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+      var t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+      var t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(t1 + t2) | 0].concat(hash);
+      hash[4] = (hash[4] + t1) | 0;
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) {
+    var b = (hash[i] >> (j * 8)) & 255;
+    out += ((b < 16) ? 0 : '') + b.toString(16);
+  }
+  return out;
+}
+(function(){
+  const gate = document.getElementById('pwdGate');
+  const user = document.getElementById('pwdUser');
+  const input = document.getElementById('pwdInput');
+  const err = document.getElementById('pwdErr');
+  const btn = document.getElementById('pwdBtn');
+  if (!gate) return;
+  function unlock(){
+    const ok = user.value.trim() === DIARY_USER && diarySha256(input.value) === DIARY_PWD_HASH;
+    if (ok){
+      try { localStorage.setItem(DIARY_UNLOCK_KEY, '1'); } catch(e){}
+      gate.style.display = 'none';
+      err.textContent = '';
+    } else {
+      err.textContent = '账号或密码不正确，请再试一次';
+      input.value = '';
+      input.focus();
+    }
+  }
+  btn.addEventListener('click', unlock);
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') unlock(); });
+  user.addEventListener('keydown', function(e){ if (e.key === 'Enter') input.focus(); });
+  let unlocked = false;
+  try { unlocked = localStorage.getItem(DIARY_UNLOCK_KEY) === '1'; } catch(e){}
+  if (unlocked) gate.style.display = 'none';
+  else setTimeout(function(){ user.focus(); }, 200);
+  window.lockDiary = function(){
+    try { localStorage.removeItem(DIARY_UNLOCK_KEY); } catch(e){}
+    location.reload();
+  };
+})();
+
 // ======================== 日记本逻辑 ========================
 let diaries = [];
 let currentId = null;
