@@ -143,12 +143,37 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
   .chapter p{font-size:16.5px;line-height:2;text-indent:1.8em}
   .back{right:14px;bottom:14px}
 }
+
+/* ===== 防盗水印层 ===== */
+#wm-layer{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+.wm-tile{position:absolute;white-space:nowrap;transform:rotate(-24deg);transform-origin:0 0;
+  font-family:'Noto Serif SC',serif;font-weight:600;
+  color:rgba(0,240,255,.055);letter-spacing:.06em;
+  text-shadow:0 0 1px rgba(0,240,255,.05)}
+.wm-tile.wm-alt{color:rgba(232,205,150,.05)}
+/* 阅读区内更密一点的水印由JS按滚动区生成；此处为全屏底层平铺 */
+.wm-corner{position:fixed;right:16px;bottom:58px;z-index:91;pointer-events:none;
+  font-size:11px;letter-spacing:.08em;color:rgba(232,244,255,.28);text-align:right;line-height:1.6;
+  text-shadow:0 1px 4px rgba(0,0,0,.8)}
+@media(max-width:820px){
+  .wm-corner{right:10px;bottom:50px;font-size:10px}
+  .wm-tile{font-size:15px!important}
+}
+@media print{
+  #wm-layer{position:fixed;z-index:9999}
+  .wm-tile{color:rgba(0,0,0,.09)!important;text-shadow:none}
+  .wm-corner{color:rgba(0,0,0,.4)!important}
+  .topbar,.sidebar,.back,#scrim{display:none!important}
+  body{background:#fff;color:#000}
+}
 </style>
 </head>
 <body id="top">
 <canvas id="universe"></canvas>
 <div class="ocean-gradient"></div>
 <div class="water-ripple"></div>
+<div id="wm-layer" aria-hidden="true"></div>
+<div class="wm-corner" aria-hidden="true">© 潞大成 · 未经许可请勿转载<br>旧城春潮 · 星海之境</div>
 
 <header class="topbar">
   <button class="topbtn" id="menuBtn" aria-label="打开目录">☰ 目录</button>
@@ -13554,6 +13579,40 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
   document.getElementById('menuBtn').addEventListener('click',function(){document.body.classList.toggle('sidebar-open');});
   document.getElementById('scrim').addEventListener('click',function(){document.body.classList.remove('sidebar-open');});
   document.querySelectorAll('.toc-link,.toc-sections a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('sidebar-open');});});
+})();
+/* ===== 防盗水印：全屏斜向平铺 + 复制尾巴 ===== */
+(function(){
+  var layer=document.getElementById('wm-layer');
+  if(!layer)return;
+  var marks=['旧城春潮 · 潞大成 著','星海之境 · 保留所有权利','fishsea1984.github.io','© 潞大成 · 门是一户一户敲开的'];
+  function tile(){
+    layer.innerHTML='';
+    var W=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
+    var H=Math.max(document.documentElement.clientHeight,window.innerHeight||0);
+    var span=340, rows=Math.ceil((H+W)/120)+4, cols=Math.ceil(W/span)+4;
+    var idx=0;
+    for(var r=-2;r<rows;r++){
+      for(var c=-2;c<cols;c++){
+        var s=document.createElement('span');
+        s.className='wm-tile'+((r+c)%2?' wm-alt':'');
+        s.textContent=marks[idx%marks.length];idx++;
+        s.style.left=(c*span+(r%2)*(span/2))+'px';
+        s.style.top=(r*120)+'px';
+        s.style.fontSize='14px';
+        layer.appendChild(s);
+      }
+    }
+  }
+  tile();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(tile,200);});
+  /* 复制正文时追加出处，转载粘贴自带来源 */
+  document.addEventListener('copy',function(e){
+    var sel=window.getSelection&&window.getSelection().toString().trim();
+    if(!sel||sel.length<12)return;
+    if(!e.clipboardData)return;
+    e.clipboardData.setData('text/plain',sel+'\n\n—— 本文摘自《旧城春潮·门是一户一户敲开的》　潞大成 著\n原文：https://fishsea1984.github.io/ocean-stars/book/oldcity-springtide/index.html');
+    e.preventDefault();
+  });
 })();
 </script>
 </body>
