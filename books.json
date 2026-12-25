@@ -12,7 +12,7 @@
       "author": "星海之境",
       "cover": "books/oldcity/assets/cover.jpg",
       "readUrl": "books/oldcity/index.html",
-      "audioUrl": "audio.html?book=oldcity",
+      "audioUrl": "listen.html?book=oldcity",
       "audioReady": true,
       "chapterCount": 69,
       "wordCount": "约四十九万字",
