@@ -166,6 +166,11 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
   .topbar,.sidebar,.back,#scrim{display:none!important}
   body{background:#fff;color:#000}
 }
+
+/* 章末七绝：轻落款，不抢正文 */
+.chapter blockquote.poem{margin:24px auto 30px;padding:16px 24px;max-width:560px;background:rgba(255,255,255,.02);border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0;box-shadow:none;color:var(--text2)}
+.chapter blockquote.poem::before,.chapter blockquote.poem::after{content:none}
+.chapter blockquote.poem p{font-size:14px;letter-spacing:.16em;line-height:2.1;color:var(--text2)}
 </style>
 </head>
 <body id="top">
@@ -180,6 +185,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
   <a class="brand" href="../../index.html">星海之境</a>
   <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../posts/articles.html">文章</a> / <b>旧城春潮 · 城市更新洪流之下</b></div>
   <div class="spacer"></div>
+  <a class="topbtn" href="notes.html">章末笺</a>
   <a class="topbtn" href="#disclaimer">声明</a>
   <a class="topbtn" href="#ch01">开始阅读 ↓</a>
   <div id="progress"></div>
@@ -1098,14 +1104,14 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
         <div class="kicker">OCEAN OF STARS · 长篇现实主义小说</div>
         <h1>旧城春潮<br><span style="font-size:.5em;color:var(--cyan);letter-spacing:.24em">城市更新洪流之下</span></h1>
         <p class="lead" style="margin-top:16px;color:var(--text2);font-size:16px">一把尺子量到底，一颗心放到位。一部虚构的北方府城城市更新长篇小说，写洪流里一个一个的人，也写这座城向前走的脚印。</p>
-        <p style="margin-top:12px;color:var(--text3);font-size:13.5px">潞大成 著　|　六十九章 · 约四十九万字 · 顺叙修订定本 · 带插画　|　定本更新 2026-12-25 · 去名化定本</p>
+        <p style="margin-top:12px;color:var(--text3);font-size:13.5px">潞大成 著　|　六十九章 · 约四十九万字 · 顺叙修订定本 · 带插画 · 章末七绝　|　定本更新 2026-12-25 · 去名化定本</p>
         <p style="margin-top:22px"><a class="topbtn" href="#ch01" style="color:var(--cyan);border-color:var(--border-cyan);padding:10px 22px">进入全书阅读 ↓</a></p>
       </div>
     </header>
 
     <details class="notice" id="disclaimer" style="margin:30px 0;padding:18px 22px;background:var(--glass);border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:12px;backdrop-filter:blur(12px)">
       <summary style="cursor:pointer;color:var(--cyan);font-size:15px;letter-spacing:.18em">声明</summary>
-      <div style="margin-top:14px;font-size:13.5px;color:var(--text2)"><p>本书为纯文学创作。书中市名、行政区划、道路名称、项目名称、机关单位、人物、家庭及具体事件均系虚构，不指向现实中任何城市、单位或个人，与任何现实建设项目无关。如有雷同，纯属巧合。</p><p>本书在创作过程中使用了人工智能辅助生成技术，相关内容经作者筛选、改写、核实与润色，文责由作者承担。</p><p>本书不构成对任何征收政策、补偿标准或具体案件的法律意见；涉及政策执行的内容，请以现行法律法规及主管部门文件为准。</p><p>版本说明：本页文字为《旧城春潮》顺叙修订定本（六十九章，约四十八万八千汉字），按时间顺序自2011年腊月写到2027年开春；已上线的264集有声书为初版录制，章节划分与文字定本不同，收听时请以本页目录为准。</p></div>
+      <div style="margin-top:14px;font-size:13.5px;color:var(--text2)"><p>本书为纯文学创作。书中市名、行政区划、道路名称、项目名称、机关单位、人物、家庭及具体事件均系虚构，不指向现实中任何城市、单位或个人，与任何现实建设项目无关。如有雷同，纯属巧合。</p><p>本书在创作过程中使用了人工智能辅助生成技术，相关内容经作者筛选、改写、核实与润色，文责由作者承担。</p><p>本书不构成对任何征收政策、补偿标准或具体案件的法律意见；涉及政策执行的内容，请以现行法律法规及主管部门文件为准。</p><p>版本说明：本页文字为《旧城春潮》顺叙修订定本（六十九章，约四十九万字），按时间顺序自2011年腊月写到2027年开春，每章正文末附一首七绝；各章七绝所本兵法与意接古诗另见《章末笺》。已上线的264集有声书为初版录制，章节划分与文字定本不同，收听时请以本页目录为准。</p></div>
     </details>
 
     <div class="frontispiece" style="text-align:center;margin:24px 0 8px">
@@ -1184,6 +1190,8 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我爹我妈退了些年头，每年入冬往南边暖和地方去，开春再回来。走的时候把钥匙留给我，我隔些日子过去开窗通风。我爹是改革开放头一批盖房、置房的人，脑子清楚，眼里有数，就是眼前事记性差，出门常忘带钥匙；我妈会点豆腐，爱笑，街坊来了总能端出一碟。我小时候贪玩不挨骂，多半仗着我妈这句"孩子嘛"，我爹嘴上严，真到事儿上，替我兜底的也是他。老两口不在家的日子，屋里安静，我进去先把窗打开，让风穿一遍，再锁上，像替他们把家看了一眼。</p>
 <p>我在这片土地上出生、长大，学会的是怎么盖房子，也学会了怎么跟这座城较劲：它高，风就硬；它窄，车就堵；它老，街巷里的理就多。脚下的路怎么修的、院子怎么排的、门牌怎么编的，我闭着眼都能说出个大概。至于往后这些本事要派到什么用场，那会儿我想都没想过。</p>
 <p>这就是我脚下的土地：东边的大山、城北汇流往东出城的那条河、南门洞，老城区的青砖和城郊的土路，一整个腊月都飘着炸丸子味儿的街巷。我在里头长大，认得每一道弯。</p>
+<p>（第一章　完）</p>
+<blockquote class="poem"><p>外头大河绕城过</p><p>里头群山围一城</p><p>山河先替人划界</p><p>炊烟续到这一生</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="volume" id="vol第二部">
@@ -1248,6 +1256,8 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>那张名单我放在枕头边，压在手机底下。躺下以后，我伸手过去摸了一回，还在。</p>
 <p>那天夜里我睡得很浅。梦里全是门牌号，一串一串往下掉，掉到地上又摞起来，压在一扇门上。门关着，我抬手要敲，敲不下去。</p>
 <p>手机在枕头边亮了一下，响了。</p>
+<p>（第二章　完）</p>
+<blockquote class="poem"><p>一条老路通城南</p><p>名单一页折三遍</p><p>先认清门再抬手</p><p>一户一户到跟前</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="volume" id="vol第三部">
@@ -1409,6 +1419,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我把烟掐灭，往家走。夏雨在电话里说，粉条泡上了，明天包饺子。儿子在里屋咿呀了两声。</p>
 <p>腊月过完，就是正月。正月二十，门一户一户敲。</p>
 <p>（第三章　完）</p>
+<blockquote class="poem"><p>腊月街口踏雪看</p><p>讨论稿上改三番</p><p>未动先请街坊坐</p><p>封表赶在年根前</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="4" id="wrap04">
@@ -1750,6 +1761,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>隔了两天，征收公告贴到了街口。红纸黑字，底下压着一行：签约期二十天。</p>
 <p>三十一户的账，这才真要一户一户算到头了。</p>
 <p>（第四章　完）</p>
+<blockquote class="poem"><p>启封那日水坑边</p><p>填错一栏又重填</p><p>门槛内外多一眼</p><p>几家心事落表前</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="5" id="wrap05">
@@ -1884,6 +1896,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我抬头往街口看。郑师傅蹲在烟摊旁边，掐着烟，没往这边来，也没打招呼，就那么远远站着。</p>
 <p>我把图折好，塞进挎包，朝他走过去。</p>
 <p>（第五章　完）</p>
+<blockquote class="poem"><p>红纸贴在街口墙</p><p>三十天里一户量</p><p>先补后搬承诺在</p><p>七月底来门尽敞</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="6" id="wrap06">
@@ -1970,6 +1983,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我把图折起来，塞进挎包。回家路上，风从刚拆开的街面上刮过来，没遮没拦，吹得人睁不开眼。我摸了摸包里那个硬皮小本子，左边写着规范词，右边写着土话，已经翻得起了毛边。</p>
 <p>开春要用的那些词，我还得再添几栏。门面房怎么分住宅和营业、货架怎么点、停业损失怎么核，一栏一栏留好空，等真进了南边坊市的路口的街，再一笔一笔填实。</p>
 <p>（第六章　完）</p>
+<blockquote class="poem"><p>红线斜切过檐头</p><p>马扎蹲到暮色稠</p><p>十九家各有难处</p><p>一扇一扇敲门走</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="7" id="wrap07">
@@ -2196,6 +2210,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>老周说，从村委门口开始。先踏勘、数坟、登记造册，一户一户认主家，这一趟不动土。他又补了一句：迁坟的公告得赶在开春、清明前头贴出去，留出一个月上下的工夫，让人家择日子、备纸钱，赶在清明前把坟迁进新公墓，碑立稳了，清明当天好去添土。</p>
 <p>我把图收进兜里。上坡数坟的活儿，定在第二天一早。</p>
 <p>（第七章　完）</p>
+<blockquote class="poem"><p>卷帘门落半条街</p><p>两副碗筷摆案前</p><p>三代门脸算得细</p><p>一千二换一门迁</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="8" id="wrap08">
@@ -2426,6 +2441,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我低头把手里那本迁坟册子合上。封面上两道短竖中间空着一点，像一道没合上的缝。</p>
 <p>窗外，城北新翻的土上，碑一排排立着。入冬还有大半年，那条街上的事，一桩一桩等着我。</p>
 <p>（第八章　完）</p>
+<blockquote class="poem"><p>清明前贴一纸书</p><p>一拳宽处让碑铺</p><p>兄妹三人商议定</p><p>新碑扶正坡上出</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="9" id="wrap09">
@@ -2650,6 +2666,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>走到街口，我回头看了一眼。甄福莲托人带过一句话，说她新屋的十字架挂正了，让我别惦记；桑老太太把那张全家福摆到了电视柜上。这两句话搁在一块儿，我忽然明白“和解”是啥意思——不是谁说服了谁，也不是谁让了谁，是让每个人按自己的规矩，把日子接着往下过。</p>
 <p>我揣好手机，往家走。开春还有新的一片在等着：祠堂跟前那条巷子、早年练武场那条巷子那一带，老院深巷，门一扇一扇，还得我去敲。</p>
 <p>（第九章　完）</p>
+<blockquote class="poem"><p>半片药分两家吃</p><p>一盒点心凉在几</p><p>念完经才坐一桌</p><p>头一张里人坐齐</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="10" id="wrap10">
@@ -2824,6 +2841,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我骑上车，往北走。车子拐过街口的时候，我回头看了一眼祠堂跟前那条巷子：围挡已经合拢，新铺的便道平平整整，只有墙根一截旧砖还露在外头，砖缝里钻出一丛狗尾巴草，被风一吹，一晃一晃。</p>
 <p>明天一早，先去认那座养鸽子的院子。</p>
 <p>（第十章　完）</p>
+<blockquote class="poem"><p>算盘拨过医药费</p><p>馄饨摊前坐到黑</p><p>先让孩子有书念</p><p>一句实话抵千回</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="11" id="wrap11">
@@ -3043,6 +3061,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>老周来验收这一片的尾，看了一眼我桌上那张压着准考证的玻璃板，没多问，只把一摞新表搁上来：“歇两天。后头还有深巷，祠堂跟前那条巷子往里那几户，门一扇一扇，不好敲。”</p>
 <p>我把玻璃板擦干净，把那张准考证往正了正。窗外风起了，院里那面用旧了的小红旗在心里哗啦响了一下。</p>
 <p>（第十一章　完）</p>
+<blockquote class="poem"><p>鸽群旋过老院天</p><p>准考证压在桌沿</p><p>一封信拆开细看</p><p>账上写不下的难</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="12" id="wrap12">
@@ -3269,6 +3288,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>老周拍拍桌面：“小潞，笔尖上那一下，你得替整条巷子想。你一个人松一寸，后头十户就跟着歪一尺。”</p>
 <p>我把那本记规矩的小本子合上，跟政策词翻土话的硬本子摞在一处，压在玻璃板底下。窗外风从巷口过来，卷起一小片青苔上的腐叶，贴着墙根打了个旋。</p>
 <p>（第十二章　完）</p>
+<blockquote class="poem"><p>两级台阶卡住门</p><p>门框铅笔一道深</p><p>巷窄先量再开口</p><p>坐在地上不肯进</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="13" id="wrap13">
@@ -3428,6 +3448,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我愣了一下，把扉页添了字的笔记本合上，和那本翻土话的硬本子一并塞进抽屉，关好。</p>
 <p>窗外雪化了一半，屋檐下滴滴答答往下落水。老周已经走到门口，回身看了我一眼，说：“小潞，尺子端平了，人家才肯把门打开。”</p>
 <p>（第十三章　完）</p>
+<blockquote class="poem"><p>笔尖一勾洇成斑</p><p>十一趟门第几番</p><p>先把自家笔端稳</p><p>尺子端平人自安</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="14" id="wrap14">
@@ -3607,6 +3628,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我拿起来看了一眼。清单第一行写着两个姓：贺、方。</p>
 <p>窗外，庙后头那条巷子的青苔被太阳晒干了一小片，墙根底下有猫经过，影子一晃就没了。</p>
 <p>（第十四章　完）</p>
+<blockquote class="poem"><p>佛堂不动灰不扬</p><p>三百二十根椽长</p><p>尺子量房不量脸</p><p>留他体面进新堂</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="15" id="wrap15">
@@ -3783,6 +3805,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我拿起来看了看，把庙后头那条巷子那摞卷宗码齐，压在抽屉最里头。井沿石那张照片我夹在末页，斜着光拍的那一张，三个字看得最真。</p>
 <p>窗外起了风，楼下有小孩子骑着车过去，车铃响了两声。我把新表摊开，拿铅笔在第一行门牌底下画了一道浅线。</p>
 <p>（第十五章　完）</p>
+<blockquote class="poem"><p>秤星磨白三字准</p><p>两家不来认石心</p><p>尺子是正秤是奇</p><p>石头替人记旧深</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="16" id="wrap16">
@@ -4056,6 +4079,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>老周在旁边站了一会儿，说：“我快到岁数了。这副担子，迟早得交到你手上。先把这一仗打完，往后你一个人扛的时候，心里才有底。”</p>
 <p>我没接话，拿铅笔在图上最堵的那一段画了一道线。窗外风刮过围挡，哗啦一声，像谁把一页旧账翻了过去。</p>
 <p>（第十六章　完）</p>
+<blockquote class="poem"><p>老槐影里门重开</p><p>修伞人挑担过来</p><p>见人落泪先收尺</p><p>城东新屋点灯台</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="17" id="wrap17">
@@ -4349,6 +4373,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>窗外，城东新修的那条大路西段的围挡已经拆开一段，路面正往西头铺。三百多户，腾空、验收、销户、拆除，一户一户走下来，到最后，只剩一户还亮着灯。</p>
 <p>我把那张流程图压回玻璃板底下，拿起卷尺，往那盏灯走过去。</p>
 <p>（第十七章　完）</p>
+<blockquote class="poem"><p>图纸摊开压玻璃</p><p>六平米差争未已</p><p>不替谁把话拍板</p><p>最后一盏灯亮起</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="18" id="wrap18">
@@ -4592,6 +4617,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>写完合上本子，手机响了一声。是街道转来的消息：城北那道岭那边的老庙定下过香的日子了，往南延的那条路红线从村边过，新庙早盖起来，村里却为老庙的香炉和香火闹得不可开交。有人传话说，庙搬容易，香火难接。</p>
 <p>我把手机搁下，抬头看了看窗外。城北的柏树、老韩的六楼、城东阳台上那盏灯，都在夜里亮着。下一张图，又该摊开了。</p>
 <p>（第十八章　完）</p>
+<blockquote class="poem"><p>露天电影散场后</p><p>搬家饭凉在灶头</p><p>先寻人再销旧账</p><p>道观檐下灯未收</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="19" id="wrap19">
@@ -4761,6 +4787,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我把手机备忘录翻回最底下那一行，想了想，没补字，合上搁进兜里。</p>
 <p>院里残雪贴着墙根，日头一晒，顺着瓦当慢慢往下渗。桌角那半页还空着。</p>
 <p>（第十九章　完）</p>
+<blockquote class="poem"><p>九亩地头青烟绕</p><p>新庙檐下添把茅</p><p>钱数能核香难量</p><p>通车那夜未停烧</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="20" id="wrap20">
@@ -5075,6 +5102,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我把这些一桩一桩记在本子上，合上，塞进兜里。</p>
 <p>地有来处，也有去处。城西这一片，才刚翻到下一页。</p>
 <p>（第二十章　完）</p>
+<blockquote class="poem"><p>大棚薄膜掀开早</p><p>婚纱照压旧桌角</p><p>出嫁女地照样登</p><p>石磨不挪槐不倒</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="21" id="wrap21">
@@ -5214,6 +5242,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我把本子翻到新的一页，写下"西坡·夜里"，笔尖停了停。</p>
 <p>腊月还没到，地头上的事，已经不肯等了。</p>
 <p>（第二十一章　完）</p>
+<blockquote class="poem"><p>沟坎弯弯逐一数</p><p>捧起一把田边尘</p><p>表格封得住亩分</p><p>封不住地下的根</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="22" id="wrap22">
@@ -5310,6 +5339,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>那天下午，我在本子上记：地是敞着的，账得钉住。钉账的不是谁的脸面，是贴出去那张纸上的日子。</p>
 <p>过了年，坡上就该动坟了。城西往北那一片，红线压着旧坟头；迁坟的告示按老规矩得赶在清明前贴，各家好早些定日子、备纸钱、给外地的儿女捎信。坡上已经有人请了看地的先生，捧着罗盘，等针稳住。</p>
 <p>（第二十二章　完）</p>
+<blockquote class="poem"><p>夜里移苗排成行</p><p>一绳弹出行距长</p><p>公告贴出线已定</p><p>一行小字留纸上</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="23" id="wrap23">
@@ -5409,6 +5439,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>风从空坡上过，少了先前那种说不清的沉。我最后上去走了一趟，坡根那道石埂还在，往北看，一片新翻的土，太阳晒着，散着潮气。过些天，这条路就该动工了。坡上的酸枣棵子没拔，春天一到，枝上照旧会冒细小的芽；只是往后再也没有人在这坡上摆供、烧纸、跟地头说一整早上的话了。</p>
 <p>那天回到办公室，天已经擦黑。我把城西这一片的卷宗合上，本以为能歇口气。可地一征完，跟着来的还有一桩事：河湾那片老园子一百多个被征地农民的社会保障名额，怎么排，谁符合条件，谁该进、谁不该进，一百八十多户人等着一句准话。</p>
 <p>（第二十三章　完）</p>
+<blockquote class="poem"><p>罗盘针在坡上颤</p><p>薅锄一袋土归山</p><p>先问活人怕哪头</p><p>公告赶在清明前</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="24" id="wrap24">
@@ -5523,6 +5554,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>三月里，城郊的路刚修到一半，黄土还没压实。我接到一通电话，说征收范围里有几户养殖户，散在河沟两边，头一户养牛，院里三头奶牛，一进门就能闻见草料和热牛身子混在一块儿的味道。</p>
 <p>我把本子合上，塞进兜里，发动了车。</p>
 <p>（第二十四章　完）</p>
+<blockquote class="poem"><p>塑料布盖住房角</p><p>电话隔着屏幕聊</p><p>路断账不能断线</p><p>阳台小灶火苗摇</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="25" id="wrap25">
@@ -5672,6 +5704,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>靳守业签完字，问的是「那牛……」；尚德水量完棚，嘱的是「孙子还得念书」。这两句话都没写在协议上，却比协议上任何一行都沉。干我们这一行，得把这两句也放进账里，账才做得平。</p>
 <p>入秋以后，城西那一千二百亩地到了扫尾。棚腾空了，青苗核完，附着物对过账，最后是河湾那片老园子那笔社保名额：分下来一百三十七个，够条件报上来的却有一百八十多，谁进谁不进，得给一句站得住的准话。</p>
 <p>（第二十五章　完）</p>
+<blockquote class="poem"><p>草料味漫过河沟</p><p>三头牛分在两头</p><p>牛不是纸上的数</p><p>隔着二里还闻够</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="26" id="wrap26">
@@ -5804,7 +5837,8 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>那天下午，连大爷把那两个鸡蛋的壳洗干净，一个一个摆在窗台上。我不明白，问他。他说：「我老伴活着的时候，吃完面，蛋壳也这么摆着。」</p>
 <p>我在手机备忘录里记了那碗面：一碗长寿面，两个鸡蛋，蛋壳洗了摆窗台。写完停了停，另起一行：社保名额是政策，长寿面不是政策。政策里没有长寿面这一条。</p>
 <p>城西这一片的地，到这年秋天总算全征完了。往后压在手上的，不再是量地、核青苗、排名额，而是一户一户往新楼里搬的事。</p>
-<p>（第二十四章　完）</p>
+<p>（第二十六章　完）</p>
+<blockquote class="poem"><p>红绳系着一张卡</p><p>印纹细看差半纱</p><p>三本账里最易漏</p><p>一碗寿面热气发</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="27" id="wrap27">
@@ -5971,6 +6005,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>小刘应了一声，低头翻表。屋里暖气足，窗玻璃上起了一层薄雾。外头工地的塔吊还在转，天慢慢暗下来，一片新楼的窗口亮起灯，一盏接一盏，像有人在黑里头一户一户点名。</p>
 <p>那些在外头租了几年房子的人，再过些日子，就能拿着钥匙，把自家的灯也点上了。</p>
 <p>（第二十七章　完）</p>
+<blockquote class="poem"><p>长条桌上材料齐</p><p>巷子半句胜千纸</p><p>法认血缘不认手</p><p>交房前夜灯照壁</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="28" id="wrap28">
@@ -6187,6 +6222,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>回迁这一程，算是要收尾了。可楼盖起来、灯点起来，日子还得接着过。过了些日子，对门的门牌也换了人，有人追着一只箱子满院子跑，有人把老门牌卸下来擦了又擦，有人捧着旧房本站在新楼底下半天没动。</p>
 <p>那些门后头的事，还在等着我去敲。</p>
 <p>（第二十八章　完）</p>
+<blockquote class="poem"><p>顺序卡攥在手里</p><p>两户自愿换门址</p><p>差几平米不争了</p><p>一盏一盏灯亮起</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="29" id="wrap29">
@@ -6367,6 +6403,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>回到办公室，桌上又压着一摞新卷。过继来的闺女那一户的材料，刚从社区转上来，边角还带着旧纸的味道。这一桩，比庙里那点香火更绕。</p>
 <p>那些门后头的事，一桩接着一桩，还在等我去敲。</p>
 <p>（第二十九章　完）</p>
+<blockquote class="poem"><p>旧门牌揣进兜里</p><p>追着箱子过巷西</p><p>门里日子门外证</p><p>一碗面香带旧气</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="30" id="wrap30">
@@ -6495,6 +6532,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>写完合上，塞进抽屉。</p>
 <p>窗外，西延段那排老院已经拆平，露出后头一片灰白的天。新的一年，还有几本积年的旧卷压在桌上，等着我一户一户去敲。</p>
 <p>（第三十章　完）</p>
+<blockquote class="poem"><p>底册一行过继字</p><p>两笔账摆长桌齐</p><p>调解书签人未认</p><p>钱到账上字仍疑</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="31" id="wrap31">
@@ -6678,6 +6716,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我又往南走到庙巷，进小庙看了看。塑像是后来补的头，泥塑，颜色比身子新。我看着那尊像想：旧郡守将军，两千年了，头是没的，后来人给补上了；史银根，嗓子是哑的，后来自己好了。这城拆了又建，建了又拆，多少东西缺了一块，又补上一块。补上的到底是不是原来那个，谁说得清。</p>
 <p>我不信神，可我信人心里那点念想。把该办的事办了，把人心安顿好，很多事，自己就平了。</p>
 <p>（第三十一章　完）</p>
+<blockquote class="poem"><p>庙巷泥塑补了首</p><p>围挡退开老槐留</p><p>先把活人安顿好</p><p>茶缸一举声未休</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="32" id="wrap32">
@@ -7072,6 +7111,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>腊月三十这一天，整栋楼6户，6扇窗，全黑了。全片区的账，一户一户，也算到了底。我合上本子，桌上还压着几本积年的旧卷——往南延那段路的供热站，有一笔10万元的补偿，经办人的账户对不上。</p>
 <p>新的一年，又有新的账要查。</p>
 <p>（第三十二章　完）</p>
+<blockquote class="poem"><p>协议三撕纸边毛</p><p>一纸通知压炕梢</p><p>一束花递到怀里</p><p>花瓣夹进协议角</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="33" id="wrap33">
@@ -7190,6 +7230,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>写完，我把本子合上，压在郑师傅那半本笔记旁边。窗外街上，往南延的那段路已经通了车，路灯一盏接一盏往南边排过去，一直排到物流园区的门口。路过的人只看见路平了、灯亮了，没人知道路面底下压着一间早就不在的锅炉房，也没人知道那笔钱是从谁手里过的。</p>
 <p>第二年入秋，城西那所老学校要搬。院里一百多户，有人已经把话放得很满，说谁先签谁就是卖友。我摸了摸口袋里那支笔，把笔帽拧紧了一扣。</p>
 <p>（第三十三章　完）</p>
+<blockquote class="poem"><p>新规上墙墨未干</p><p>笔尖停在那一栏</p><p>多问一句线才清</p><p>航拍图前不肯瞒</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="34" id="wrap34">
@@ -7287,6 +7328,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>走的那天下午，我又绕到老榆树底下站了一会儿。石桌上落着几片黄叶，没人扫；家属院的窗台上还摆着几盆没搬走的蒜苗，有人特意浇了最后一遍水，说留给下回住进来的人。老校门那块木牌已经卸下来，用棉被裹着，搁在学校传达室里，等开春送新区。</p>
 <p>腊月里，城西这一片彻底安静下来。年还没过，市里的调度令就下来了：正月初六，老城南门里那片的西头，一千来户，雪夜启动。</p>
 <p>（第三十四章　完）</p>
+<blockquote class="poem"><p>六瓶见底无人语</p><p>三人各抱心头绪</p><p>一牌递出三松手</p><p>门不须推人自去</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="35" id="wrap35">
@@ -7473,6 +7515,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>走出社区的时候，我给夏雨发了条消息：忙完了，明早回。她回得很快：你爸妈说开春就回来，屋子我慢慢腾着，你别惦记，先睡一觉。</p>
 <p>我站在雪地里，把手机揣回兜里。开春还有两个月，可这一句「回来」，倒像已经到了门口。</p>
 <p>（第三十五章　完）</p>
+<blockquote class="poem"><p>雪路压平年初六</p><p>一桌酒散夜深后</p><p>疙瘩画在纸上解</p><p>十一点上灯未收</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="36" id="wrap36">
@@ -7623,6 +7666,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我划开手机备忘录，在「爸妈回来」底下添了一行：爸今天找不着楼门。夏雨说，得出个长远主意。</p>
 <p>写完，我按灭屏幕。屋里亮着两盏灯，一盏在卧室，父亲睡了；一盏在客厅，夏雨还没睡，坐在沙发上，手里攥着那本她记家里冷暖的小本子。我看着她，忽然明白，这句长远主意，她不是今天才想起来的。她早就看见了，只是等我自己看见。</p>
 <p>（第三十六章　完）</p>
+<blockquote class="poem"><p>接站时风还带雪</p><p>锅里添水又添叶</p><p>潞渊进门喊一声</p><p>一桌接风人未歇</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="37" id="wrap37">
@@ -7748,6 +7792,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>那是我29岁那年买房，他塞给我的钱。当时我说不要，他说你先拿着，我给你添上，往后有了再还我。我接了，一晃13年，这笔钱我一直记着，一直没还。</p>
 <p>我坐在灯底下，把那一行字看了很久。父亲照护的事一件件落了地，夏雨说长远主意算是有了着落。可这一页上，还有一笔账，空着。</p>
 <p>（第三十七章　完）</p>
+<blockquote class="poem"><p>冰箱贴上表格纸</p><p>三处门槛都问及</p><p>趁他清楚先定下</p><p>老院窗前日头低</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="38" id="wrap38">
@@ -7868,6 +7913,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>饭后，我把那本账放回父亲屋里的抽屉。他的手在蓝布套上摸了两下，确认本子在，才肯让我关抽屉。我关好灯出来，看见夏雨坐在客厅沙发上，右手食指的创可贴在灯底下发白，人却歪着睡着了，手里还捏着那本记家里冷暖的小本子。</p>
 <p>我站在那儿看了她一会儿，没叫醒她。锅里还温着半锅面，明天得想个法子——不能让她一个人这么扛下去。</p>
 <p>（第三十八章　完）</p>
+<blockquote class="poem"><p>十三年前三千块</p><p>一笔一笔对旧债</p><p>他认得账不认人</p><p>还清才肯放下怀</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="39" id="wrap39">
@@ -7975,6 +8021,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>回家路上，我给小刘打了个电话，问南门里那片的二期那边的表理到哪一步了。她说，潞叔，就等您回来对最后一户的认定了。我说，明天上班我就过去。</p>
 <p>家里这半年的事，一桩一桩落了地。外头还有一整条街等着量、等着签。我得回去了。</p>
 <p>（第三十九章　完）</p>
+<blockquote class="poem"><p>针尖扎破指尖血</p><p>灶前站到日头斜</p><p>看护的人也要歇</p><p>回来那晚灯先灭</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="40" id="wrap40">
@@ -8067,6 +8114,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>把本子合上塞进包里，手机在这时候震了一下。小刘发来消息，说西片区那边最后一批院落的摸底表理齐了，明天能不能过去看一眼。</p>
 <p>我回了一个字：去。</p>
 <p>（第四十章　完）</p>
+<blockquote class="poem"><p>绿漆信箱挂墙根</p><p>邮戳翻到旧年份</p><p>一纸旧戳替人证</p><p>放线那日风正温</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="41" id="wrap41">
@@ -8154,6 +8202,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我把那张北窗摆放图另复印了一份，夹进自己那个硬皮本子。下回再碰上谁家抱著一只缸、一盆花、一只鸟笼不肯松手，我就先把这张图翻给他看——不是讲道理，是让他知道，这些东西能跟着一块儿走。</p>
 <p>本子合上，窗外的日头往西斜。明天还得往回退到3月，把老房本那几户重新过一遍——纸旧了，可纸上的字还在，人认不认，得一户一户坐下来慢慢说。</p>
 <p>（第四十一章　完）</p>
+<blockquote class="poem"><p>相馆暗房红灯低</p><p>隔着玻璃递一纸</p><p>墙里墙外话要通</p><p>一缸金鱼还在池</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="42" id="wrap42">
@@ -8242,6 +8291,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>夜里，我把这几桩记进手机备忘录：乔广田房本有效，政策认的是证，不是记性；老房本对不上的分4类，按底册、航片、测绘、认定一条一条走；旧笔记6串号，新本子6号户，两本并排搁着。</p>
 <p>写完，我停了一会儿，又添一行：那锅面，夏雨煮的，我没插手。料是她记的，情是她替我还的。</p>
 <p>（第四十二章　完）</p>
+<blockquote class="poem"><p>窗台调料包未拆</p><p>一锅热面端上来</p><p>老房本上四类错</p><p>两本账并窗台排</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="43" id="wrap43">
@@ -8346,6 +8396,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>小刘进来送搬迁回访表，看见我盯着墙，说，潞叔，您看秤呢。</p>
 <p>我说，看它归了位。</p>
 <p>（第四十三章　完）</p>
+<blockquote class="poem"><p>一杆旧秤挂墙上</p><p>二十三印按成双</p><p>政策是正秤是奇</p><p>秤星亮后买卖长</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="44" id="wrap44">
@@ -8459,6 +8510,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>把笔搁下，窗外风刮过公园的树，叶子哗啦响了一阵。这几桩事一桩桩办完，账上的数都落了地，可我心里明白，下一片还在等着放线，等着敲门，等着有人一开口就先报一个吓人的数。</p>
 <p>我得接着去。</p>
 <p>（第四十四章　完）</p>
+<blockquote class="poem"><p>六步留痕步步实</p><p>门牌底下胶带齐</p><p>先立自身方等起</p><p>追来攥皱那张纸</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="45" id="wrap45">
@@ -8551,6 +8603,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我说，图这一铲一铲。他还能早起喂猪，还能给那头老猪刷槽，还能在开春太阳底下跟我说一句老潞你咋来了。人没垮，日子就还有往下走的手。至于那笔钱把人晃了一下，那是另一本账，得他自己慢慢还。</p>
 <p>车开出去，我从后视镜里看见老申直起腰，冲我们这边抬了抬手。他的袖口沾着草屑，手上还是那股发酵的酸味。</p>
 <p>（第四十五章　完）</p>
+<blockquote class="poem"><p>圈门口站一铲料</p><p>黑疙瘩尾巴摇摇</p><p>钱足未必接得住</p><p>一铲一铲拨水槽</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="46" id="wrap46">
@@ -8659,6 +8712,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>下班前，我把那张四级政策树、两条线的对照、还有白板上这条道的照片，一并存进电脑，文件名写着：能用的，先自己弄明白。</p>
 <p>窗外，5月里种下的那排小树已经活了，叶子在风里翻着亮。老城西边这片签完、拆完，围挡立起来，办公室里安静了，可电话还是会响——问水的、问过渡费的、问老街信箱几号开箱的。活没完，我就还得接着往下走。</p>
 <p>（第四十六章　完）</p>
+<blockquote class="poem"><p>视频暂停在牌前</p><p>三格草稿摊桌沿</p><p>绕道学理不搬数</p><p>他山之石屋里搬</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="47" id="wrap47">
@@ -8793,6 +8847,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我把本子合上，放到书柜最上层，跟父亲那本蓝皮账挨着。两本账，一本记着别人家的门，一本记着自家的日子，纸都发黄了，谁也没舍得扔。</p>
 <p>窗外知了还在叫，夜风把窗台那盆水仙的叶子吹得晃了一下。我关了灯，听见夏雨在里屋翻她那个小本子，沙沙响。明天还有一户要回访，一段路要走。</p>
 <p>（第四十七章　完）</p>
+<blockquote class="poem"><p>搪瓷缸搁在桌边</p><p>坐着听他慢慢谈</p><p>先听人把话说透</p><p>缸子收好一纸摊</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="48" id="wrap48">
@@ -8890,6 +8945,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>车拐进巷口，墙根那排国槐的影子拉得老长。我握着方向盘，想起当年那两股味，想起喜帖上烫金的喜字，想起院里那20只低头啄食的鸡。那天在靳守业院里，他摘西红柿时先看了看蒂，说这个熟透了，回家拿白糖拌着吃；在尚德水院里，他撒玉米时嘴里轻轻唤了两声，鸡便全围到脚边。这些动作不在任何一张表上，可我记住了。</p>
 <p>政策把房子和牲口一笔一笔算清了，剩下的日子，得人家自己一天一天过出来。我们能做到的，是临走前多问一句，往后还顺不顺；下回再来，还能照着这句话一句一句往下接，不觉得生分。</p>
 <p>（第四十八章　完）</p>
+<blockquote class="poem"><p>一楼小院二十鸡</p><p>喜帖压在窗台底</p><p>一棚鸡供一个娃</p><p>旧日子留着没移</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="49" id="wrap49">
@@ -9005,6 +9061,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>走廊里没开灯，楼梯间的声控灯亮了一层，又灭了。我扶着扶手往楼下走，想起柴老说的那句摸太阳，想起詹老拍墙的两下，想起信封背面那行没处送的话。一天经手的事不少，哪一件单拎出来都不大，摞在一起，才是个日子。</p>
 <p>我关了办公室的灯，锁上门。下个月，孩子也要背起书包住校去了。日子一桩一桩往前挪，谁也不等谁，可只要账还摊着、门还敲着，就没挪乱。</p>
 <p>（第四十九章　完）</p>
+<blockquote class="poem"><p>卷尺量过半米墙</p><p>窗朝南面进光长</p><p>半米差的是朝向</p><p>一截铅笔压箱旁</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="50" id="wrap50">
@@ -9107,6 +9164,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>写完，停了一会儿，又添一行：牌不是嘴上说出来的，是一天一天熬出来的；账不是吵出来的，是一笔一笔写出来的。</p>
 <p>窗外，南边坊市的路口那边的灯亮着，隐约能闻见远处一点熬汤的香。我把本子合上，搁回抽屉。桌上那盏台灯照着半页纸，纸上墨迹还没干透，我等了等，才把抽屉推上，顺手把灯也关了。这一片的老铺子，一家一家挪了地方，可只要匾还挂着、汤还滚着，这条街就没有真的散。</p>
 <p>（第五十章　完）</p>
+<blockquote class="poem"><p>老汤气先扑门脸</p><p>匾额摘下靠墙边</p><p>三笔账里分能补</p><p>挂回牌子汤又添</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="51" id="wrap51">
@@ -9205,6 +9263,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我从传习所出来，太阳正往口袋公园的树梢上落。小台子空着，青瓦翘角，影子拉在水泥地上。台下有人遛弯，有孩子追着跑，谁也没特意往这边看，可谁都从这儿过。</p>
 <p>我想起两年前那个秋天，他站在老楼5楼门口问我的一句：那台子拆了，我这箱子往哪儿放。如今箱子有了屋，屋前有了台，台下有人走，台上有人唱。征收把一座老戏台拆了，又把一间传习所留了下来。这账，不在补偿明细上，可它得记着。</p>
 <p>（第五十一章　完）</p>
+<blockquote class="poem"><p>樟木箱锁铜未锈</p><p>工尺谱摊桌角头</p><p>为一屋子戏改图</p><p>一屋子戏有了收</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="52" id="wrap52">
@@ -9312,6 +9371,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我说，来了。</p>
 <p>进屋前，我路过潞渊那间屋，门虚掩着，床铺叠得整整齐齐，台灯罩子上那半张没撕干净的贴纸还在。我没进去，也没关门，就让它这么虚掩着。他周末回来，推门就能进。</p>
 <p>（第五十二章　完）</p>
+<blockquote class="poem"><p>三遍收拾他嫌多</p><p>六人宿舍不待我</p><p>接过纸袋先抬脚</p><p>往后一程自己过</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="53" id="wrap53">
@@ -9407,6 +9467,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>写完，我把笔搁下。墙上那块老城西边旧村的门牌，钉眼上还挂着一点锈。我看了两眼，想起武师傅把蓝格子布包塞过来时那句「这回不是酒，你可得收」。有些人表达谢意，得先绕一大圈，把太重的东西退回去，再留下一点刚好能收下的。我干这行这么多年，学会的就是认这点分寸：钱那道线不能碰，人情也不能一刀切干净。</p>
 <p>窗外，新村的灯一盏一盏亮起来。明早八点，还开信箱。</p>
 <p>（第五十三章　完）</p>
+<blockquote class="poem"><p>布包拎上楼梯去</p><p>楼道味儿慢慢熟</p><p>一纸公约管不到</p><p>空屋留给鸽子住</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="54" id="wrap54">
@@ -9555,6 +9616,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>有些东西立在那儿，比人还倔。我摸了摸口袋里的本子，硬硬的，还在。</p>
 <p>下个8号，我早到了二十分钟。信箱门没锁，虚掩着，里头有东西。</p>
 <p>（第五十四章　完）</p>
+<blockquote class="poem"><p>雨后八号漆重刷</p><p>铜牌擦亮挂楼下</p><p>信先上楼人可找</p><p>扫帚把儿靠窗纱</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="55" id="wrap55">
@@ -9704,6 +9766,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>她转身出去，走到门口回头说，你们这些人，天天跟房子打交道，到最后记的都是人。</p>
 <p>我没接。窗外，老城西边后街塔吊立起来了，夜里亮着一盏红灯，一闪一闪。那盏红灯底下，浴池的门洞黑洞洞的。老秦那把锁，我后来在别处见过一模一样的，挂锁的人换了。</p>
 <p>（第五十五章　完）</p>
+<blockquote class="poem"><p>水汽熏黄旧墙砖</p><p>围裙叠好压炉沿</p><p>最后一炉烧干净</p><p>牌子摘下挂门边</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="56" id="wrap56">
@@ -9814,6 +9877,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>第二天一早，我把手机搁在手边，铃声照旧开着，没调静音。窗台上水仙抽了新芽，绿得发亮。抽屉里那个空料袋压在旧笔记本底下，边角平平整整。</p>
 <p>篱笆一样的日子，一桩一桩往前排。腊月近了，年关也近了。</p>
 <p>（第五十六章　完）</p>
+<blockquote class="poem"><p>冬月八号开箱看</p><p>一缸六鱼水仍满</p><p>隔了八月仍记挂</p><p>多配一把钥匙悬</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="57" id="wrap57">
@@ -9985,6 +10049,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>窗外，小游园那盏灯还亮着，照着玻璃框里那些黑白照片。我摸了摸口袋里那瓶醋——侯师傅非要塞的，一直没舍得吃。我在备忘录末尾添了一行：留一堵墙，比留一笔钱，管用。</p>
 <p>几天后，老城西边有户人家的楼道灯坏了三个月，报修单压在我桌上，一直没顾上签。</p>
 <p>（第五十七章　完）</p>
+<blockquote class="poem"><p>三十七张照片黄</p><p>刮刀搁在旧机箱</p><p>留一堵墙给来处</p><p>合影重挂旧年光</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="58" id="wrap58">
@@ -10106,6 +10171,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>这城里，有些铺子会拆，有些手艺不会。手艺在，人就有个念想搁着。</p>
 <p>腊月十七，老城西边有户人家的楼道里，灯坏了3个月。报修单在我桌上压了两周，一直没顾上签。</p>
 <p>（第五十八章　完）</p>
+<blockquote class="poem"><p>铁盒摊开旧锁芯</p><p>老花镜压铁盒沉</p><p>配错一把寻两层</p><p>六平米里手艺存</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="59" id="wrap59">
@@ -10209,6 +10275,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>灯这东西，不亮的时候没人留意，一亮起来，才知道它能照见多少台阶。</p>
 <p>腊月十七，我揣着那张签过字的报修单，往老城西边的新村走。风刮在脸上，硬硬的，我把外套领子往上拢了拢，脚下步子没慢。走到楼底下，天刚好擦黑，我知道，那盏坏了3个月的楼道灯，今晚该亮了。回头看看街口，家里的窗子也亮着，灯底下有人正等着周末回来的人。</p>
 <p>（第五十九章　完）</p>
+<blockquote class="poem"><p>宿舍寄来一封信</p><p>父亲回字歪又沉</p><p>绿箱搁在窗台稳</p><p>报修单压两旬深</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="60" id="wrap60">
@@ -10366,6 +10433,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>这行字是给往后的人看的：办政策，别忘了给人家留一盏灯。</p>
 <p>腊月十八那阵，办公室桌上还摞着一沓没看完的难缠件。有人要青春损失费，有人求安排工作，有一户协议签了三回撕了三回，还有一户为一座坟开口就是一百万。这几桩理，赶在小年前一桩一桩都坐下来听完了；进了年关，桌上再没添过新活。</p>
 <p>（第六十章　完）</p>
+<blockquote class="poem"><p>腊月先不提签字</p><p>先拧楼道那盏灯</p><p>最硬的账先不碰</p><p>灯亮了才坐得拢</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="61" id="wrap61">
@@ -10471,6 +10539,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>一摞纸，摞在桌上，半人高。我一份一份看，看着看着天就黑了。看完，心里冒出来的不是烦，是乐。我一个人对着那摞纸，嘿嘿笑了两声。这些人个个都是人精，跟我斗了半辈子，可斗到最后，图的无非是那点被看见。</p>
 <p>那摞纸里，最底下压着一件。件数不多，可那一件，我看了三遍，没敢动笔。</p>
 <p>（第六十一章　完）</p>
+<blockquote class="poem"><p>一摞材料半人高</p><p>三签三撕气未消</p><p>账上的理按政策</p><p>人安顿后闹自饶</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="62" id="wrap62">
@@ -10701,6 +10770,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>明早八点，还开。</p>
 <p>潞渊从屋里探出头，问我一句：爸，你头一回量的那扇门，门框上刻着谁的名字？</p>
 <p>（第六十二章　完）</p>
+<blockquote class="poem"><p>接站兜里两鸡蛋</p><p>老街走罢雪未残</p><p>小年后头不排活</p><p>明早八点再开关</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="63" id="wrap63">
@@ -10873,6 +10943,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>我看着这一屋子人。洪流滚滚往前，可洪流里的人，是一个一个的。有的在门框上刻线，有的在工地上接链子，有的把别人弄丢的东西，一直记着。我在里头，也算一个。</p>
 <p>我从社区出来，刚走到门口，小邱捏着一张纸追出来，往我手边一递，说：潞叔，我考上了。</p>
 <p>（第六十三章　完）</p>
+<blockquote class="poem"><p>门框刻着那个渊</p><p>城东旧门松了栓</p><p>一截秃笔交到手</p><p>门松自有人来管</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="64" id="wrap64">
@@ -11026,6 +11097,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>窗外零星响着炮，年味一天重过一天。夏雨在厨房下面，父亲坐在沙发上攥着螺丝刀，潞宸趴在茶几上给她那个沙包缝口子。洪流滚滚往前，洪流里的人，一个挨着一个。小邱考出去又自己留下，留下的是她自己选的。这就够了。</p>
 <p>合上本子的时候，我想起还有一户人，今天傍晚非得看一眼不可。那户我惦了十几年，牛皮纸夹里夹着一张发脆的复印件，纸边都磨起了毛。趁天还没黑，我得去一趟。</p>
 <p>（第六十四章　完）</p>
+<blockquote class="poem"><p>公示栏前哈气白</p><p>兜底一句写下来</p><p>位子有边路无尽</p><p>铅笔传到第四代</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="65" id="wrap65">
@@ -11145,6 +11217,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>从社区出来，我绕到办公室，想趁这两天把抽屉里这一摞旧东西归置归置。抽屉最底下，那包油香纸还在，黄印子没扩散，压着一张拓片的一角。我伸手把抽屉拉开，把那卷迁坟的旧档案抱出来，搁到桌上。</p>
 <p>有些账，年前还了，年才过得踏实。可还有些账，压在抽屉底下，一压就是十几年，得等腊月里静下来，才敢一页一页翻开。</p>
 <p>（第六十五章　完）</p>
+<blockquote class="poem"><p>复印件边磨起毛</p><p>坡道房前扶一遭</p><p>左手按住右手抖</p><p>六百纸条换手交</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="66" id="wrap66">
@@ -11282,6 +11355,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>窗外一盏一盏的灯亮起来，明天就是除夕了。</p>
 <p>一桌饭，人都在。</p>
 <p>（第六十六章　完）</p>
+<blockquote class="poem"><p>四本账并排摊开</p><p>铁皮盒里零碎摆</p><p>表外另附一页纸</p><p>父亲那页补上来</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="67" id="wrap67">
@@ -11443,6 +11517,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>开门八点，我还得接着敲我的门；这个家，还得她接着安顿。我欠她的，这辈子怕是还不完了——这笔账，比哪一笔都难算，也比哪一笔都暖。</p>
 <p>窗外炮声一阵接一阵，远处近处响成一片，年算是实实在在地过来了。正月十五一过，院里的灯笼就该摘了；摘了灯笼，活儿也就一件一件排上来了。正月十六，温禾头一回自己上门办一户，我得在办公室等她回话。</p>
 <p>（第六十七章　完）</p>
+<blockquote class="poem"><p>一桌饭摆旧桌面</p><p>福袋压住那道线</p><p>儿子讲物理受力</p><p>初一早上灯还暖</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="68" id="wrap68">
@@ -11614,6 +11689,7 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>这些，表格里没有。这些，得有人拿一截秃铅笔，记在没有表格的那一页。</p>
 <p>正月十八傍晚，父亲把一张旧图纸摊在桌上，拿那截红蓝铅笔在边上点了一下，说：大成，开春了，天暖和了，咱爷俩说说话。</p>
 <p>（第六十八章　完）</p>
+<blockquote class="poem"><p>红灯笼摞在墙根</p><p>别问房来先问人</p><p>一户一户笨功夫</p><p>铅笔头夹进旧本</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 <section class="chapter" data-ch="69" id="wrap69">
@@ -11727,10 +11803,11 @@ blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
 <p>明早八点，还开门。门在那儿摆着，总得有人敲；账在那儿搁着，总得有人算；念想在那儿悬着，总得有人替它安顿个地方。</p>
 <p>这条路，我还要接着走。走着，就是我的脚印；脚印落在人家，就没白走。</p>
 <p>（第六十九章　完）</p>
+<blockquote class="poem"><p>旧图上红线压树</p><p>蓝线留井也留人</p><p>笔轻落下一座城</p><p>雪地留下一串痕</p></blockquote>
 <div class="section-end">◆ ◆ ◆</div>
 </section>
 
-    <div class="foot">旧城春潮 · 城市更新洪流之下<br>星海之境 · 为这个时代留下自己的脚印<br>顺叙定本 · 69章 · 2026-12-25 · 去名化定本</div>
+    <div class="foot">旧城春潮 · 城市更新洪流之下<br>星海之境 · 为这个时代留下自己的脚印<br>顺叙定本 · 69章 · 2026-12-25 · 去名化定本 · <a href="notes.html" style="color:var(--cyan)">章末笺</a></div>
   </main>
 </div>
 <a class="back" href="#top" title="返回顶部">↑</a>
