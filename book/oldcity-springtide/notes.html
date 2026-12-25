@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>章末笺 · 旧城春潮 | 星海之境</title>
+<meta name="description" content="《旧城春潮》六十九章章末七绝全编，逐章列所本兵法与意接古诗出处。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#020b14;--ocean-mid:#0a1f2e;--ocean-surface:#143d5c;
+  --star:#e8f4ff;--cyan:#00f0ff;--cyan-dim:rgba(0,240,255,.15);
+  --glass:rgba(2,11,20,.58);--glass-strong:rgba(4,18,30,.86);
+  --border:rgba(255,255,255,.09);--border-cyan:rgba(0,240,255,.28);
+  --text2:rgba(232,244,255,.66);--text3:rgba(232,244,255,.42);
+  --glow:0 0 30px rgba(0,240,255,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--deep);color:var(--star);font-family:'Noto Serif SC','Songti SC','STSong','SimSun',serif;line-height:1.95;overflow-x:hidden;min-height:100vh}
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ocean-gradient{position:fixed;bottom:0;left:0;width:100%;height:62%;background:linear-gradient(to top,rgba(10,31,46,.94) 0%,rgba(10,31,46,.35) 45%,transparent 100%);z-index:1;pointer-events:none}
+.water-ripple{position:fixed;bottom:0;left:0;width:100%;height:220px;background:radial-gradient(ellipse at center,rgba(0,240,255,.045) 0%,transparent 70%);animation:ripple 8s ease-in-out infinite;z-index:1;pointer-events:none}
+@keyframes ripple{0%,100%{transform:scaleX(1) translateY(0);opacity:.5}50%{transform:scaleX(1.2) translateY(-10px);opacity:.85}}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:100;height:66px;display:flex;align-items:center;gap:22px;padding:0 30px;background:rgba(2,11,20,.86);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.brand{font-family:'Cinzel','Noto Serif SC',serif;font-size:20px;font-weight:700;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-shadow:0 0 20px rgba(0,240,255,.45);white-space:nowrap}
+.crumb{font-size:13px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+.crumb b{color:var(--star);font-weight:400}
+.topbar .spacer{flex:1}
+.topbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:7px 14px;transition:.25s;white-space:nowrap;background:transparent;cursor:pointer;font-family:inherit}
+.topbtn:hover{color:var(--cyan);border-color:var(--border-cyan);background:var(--cyan-dim)}
+#menuBtn{display:none}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,#00f0ff,#7ad9ff);box-shadow:0 0 12px rgba(0,240,255,.8);transition:width .1s linear}
+
+/* 两栏布局 */
+.layout{position:relative;z-index:10;display:grid;grid-template-columns:322px minmax(0,1fr);max-width:1500px;margin:0 auto;min-height:calc(100vh - 66px)}
+.sidebar{position:sticky;top:66px;height:calc(100vh - 66px);overflow-y:auto;overscroll-behavior:contain;border-right:1px solid var(--border);background:var(--glass-strong);backdrop-filter:blur(22px);padding:22px 14px 60px;scrollbar-width:thin;scrollbar-color:rgba(0,240,255,.35) transparent}
+.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:rgba(0,240,255,.3);border-radius:3px}
+.side-head{display:flex;align-items:center;justify-content:space-between;padding:0 8px 12px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.side-head h2{font-size:15px;letter-spacing:.28em;color:var(--cyan);font-weight:600}
+.side-head span{font-size:12px;color:var(--text3)}
+#tocSearch{width:100%;padding:10px 14px;margin-bottom:14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--star);font-family:inherit;font-size:13px;outline:none}
+#tocSearch::placeholder{color:var(--text3)}
+#tocSearch:focus{border-color:var(--border-cyan);box-shadow:var(--glow)}
+.toc-vol{margin:16px 2px 5px;padding:0}
+.toc-vol:first-child{margin-top:4px}
+.toc-vol a{display:flex;align-items:center;gap:8px;text-decoration:none;padding:7px 8px;border-radius:8px;background:linear-gradient(90deg,rgba(0,240,255,.12),rgba(0,240,255,.02));border-left:2px solid var(--cyan)}
+.toc-vol a:hover{background:rgba(0,240,255,.16)}
+.vol-tag{font-size:10px;letter-spacing:.08em;color:#020b14;background:var(--cyan);border-radius:5px;padding:2px 6px;font-weight:700;flex:none}
+.vol-name{font-size:12.5px;color:var(--star);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-item{border-radius:10px;margin-bottom:2px}
+.toc-row{display:flex;align-items:center;gap:4px;border-radius:9px;padding:3px 4px;transition:.2s}
+.toc-row:hover{background:rgba(0,240,255,.07)}
+.toc-row.active{background:rgba(0,240,255,.13)}
+.toc-link{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:6px 6px;text-decoration:none;color:var(--text2);font-size:13.5px;border-radius:8px}
+.toc-row.active .toc-link{color:var(--cyan)}
+.toc-num{flex:none;font-family:'Cinzel',serif;font-size:11px;color:var(--cyan);opacity:.75;min-width:22px;text-align:right}
+.toc-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-toggle{flex:none;width:24px;height:24px;border:0;background:transparent;color:var(--text3);cursor:pointer;font-size:11px;line-height:1;border-radius:6px;transition:.2s}
+.toc-toggle:hover{color:var(--cyan);background:var(--cyan-dim)}
+.toc-item.open .toc-toggle{transform:rotate(90deg);color:var(--cyan)}
+.toc-sections{display:none;padding:2px 8px 10px 40px}
+.toc-item.open .toc-sections{display:block}
+.toc-sections a{display:block;padding:4px 6px;margin:1px 0;font-size:12px;color:var(--text3);text-decoration:none;border-left:1px solid rgba(0,240,255,.2);line-height:1.5}
+.toc-sections a:hover{color:var(--cyan);border-left-color:var(--cyan);background:rgba(0,240,255,.05)}
+.toc-empty{display:none;padding:18px 10px;color:var(--text3);font-size:13px}
+
+/* 阅读区 */
+.reader{min-width:0;padding:36px clamp(20px,4vw,62px) 110px}
+.hero{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(22px,4vw,50px);align-items:center;padding:26px 0 40px;border-bottom:1px solid var(--border)}
+.cover-card{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border-cyan);box-shadow:0 18px 48px rgba(0,0,0,.55),var(--glow)}
+.cover-card img{display:block;width:100%;height:auto}
+.cover-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(2,11,20,.35));pointer-events:none}
+.kicker{font-family:'Cinzel','Noto Serif SC',serif;font-size:12px;letter-spacing:.34em;color:var(--cyan);margin-bottom:14px;text-shadow:0 0 18px rgba(0,240,255,.4)}
+.hero h1{font-size:clamp(44px,6vw,74px);letter-spacing:.1em;line-height:1.18;font-weight:700;color:var(--star);text-shadow:0 0 36px rgba(0,240,255,.28)}
+.hero h1 em{display:block;font-size:.38em;font-style:normal;letter-spacing:.42em;color:var(--cyan);margin-top:14px;font-weight:400}
+.hero .lead{margin:22px 0 16px;color:var(--text2);font-size:15.5px;line-height:2;max-width:620px}
+.hero .meta{font-size:13px;color:var(--text3);letter-spacing:.06em;margin-bottom:26px}
+.btn-glow{display:inline-block;text-decoration:none;color:var(--deep);background:linear-gradient(135deg,#00f0ff,#8ce8ff);padding:11px 30px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.08em;box-shadow:0 0 26px rgba(0,240,255,.35);transition:.25s}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(0,240,255,.6);color:#02131c}
+
+.notice{margin:30px 0 8px;border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:12px;background:rgba(2,11,20,.5);padding:6px 20px;font-size:13.5px;color:var(--text2)}
+.notice summary{cursor:pointer;padding:12px 0;font-size:15px;color:var(--cyan);letter-spacing:.18em;list-style:none;outline:none}
+.notice summary::-webkit-details-marker{display:none}
+.notice summary::before{content:'▸ ';color:var(--cyan)}
+details[open].notice summary::before{content:'▾ '}
+.notice p{margin:10px 0;text-align:justify}
+.frontispiece{margin:34px auto 12px;text-align:center}
+.frontispiece img{max-width:100%;border-radius:12px;border:1px solid var(--border);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.frontispiece figcaption{font-size:12px;color:var(--text3);margin-top:9px;letter-spacing:.05em}
+
+.volume{margin-top:64px;padding:34px clamp(22px,3.4vw,52px) 30px;background:linear-gradient(135deg,rgba(0,240,255,.09),rgba(2,11,20,.55) 62%);border:1px solid var(--border-cyan);border-left:4px solid var(--cyan);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.3);scroll-margin-top:84px}
+.volume-kicker{font-family:'Cinzel','Noto Serif SC',serif;font-size:13px;letter-spacing:.34em;color:var(--cyan);opacity:.85}
+.volume-title{font-size:clamp(24px,3vw,34px);letter-spacing:.16em;color:var(--star);margin:12px 0 18px;font-weight:700;text-shadow:0 0 22px rgba(0,240,255,.18)}
+.volume-preface{font-size:15.5px;line-height:2.05;color:var(--text2);margin:0;text-align:justify;text-indent:2em}
+.volume-rule{text-align:center;color:var(--cyan);opacity:.5;letter-spacing:.5em;margin-top:22px;font-size:12px}
+.chapter{margin-top:52px;padding:38px clamp(20px,3.4vw,52px) 44px;background:var(--glass);border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 14px 46px rgba(0,0,0,.34);scroll-margin-top:84px}
+.chapter h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:.1em;color:var(--cyan);margin:0 0 30px;text-align:center;font-weight:600;line-height:1.6;text-shadow:0 0 24px rgba(0,240,255,.2);padding-bottom:18px;border-bottom:1px solid rgba(0,240,255,.16)}
+.time-anchor{display:inline-flex;align-items:center;gap:9px;margin:-14px 0 26px;padding:6px 15px;font-size:12.5px;letter-spacing:.08em;color:var(--cyan);background:rgba(0,240,255,.06);border:1px solid rgba(0,240,255,.22);border-radius:999px;font-family:inherit;font-style:normal}
+.time-anchor .ta-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px var(--cyan);flex:none}
+.time-anchor.flashback{color:#ffcf8a;background:rgba(255,180,80,.06);border-color:rgba(255,180,80,.28)}
+.time-anchor.flashback .ta-dot{background:#ffb45a;box-shadow:0 0 9px #ffb45a}
+.chapter h3{font-size:18px;letter-spacing:.06em;color:var(--star);margin:40px 0 16px;padding:6px 0 6px 14px;border-left:3px solid var(--cyan);font-weight:600;scroll-margin-top:90px}
+.chapter h3::before{content:"◈ ";color:var(--cyan);font-size:13px;opacity:.8}
+.chapter p{font-size:17px;line-height:2.12;text-indent:2em;margin:0 0 16px;text-align:justify;color:rgba(232,244,255,.9)}
+.chapter strong{color:var(--cyan);font-weight:600}
+.chapter-figure{margin:26px 0 32px;text-align:center}
+.chapter-figure img{width:100%;max-width:760px;border-radius:10px;border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.chapter-figure figcaption{font-size:12px;color:var(--text3);margin-top:9px;letter-spacing:.06em}
+blockquote.poem{margin:32px auto 38px;padding:26px 30px;max-width:680px;background:linear-gradient(135deg,rgba(0,240,255,.07),rgba(0,240,255,.02));border:1px solid var(--border-cyan);border-radius:12px;text-align:center;color:#bfefff;position:relative;box-shadow:var(--glow)}
+blockquote.poem::before,blockquote.poem::after{content:'❖';position:absolute;top:8px;color:rgba(0,240,255,.55);font-size:12px}
+blockquote.poem::before{left:12px}blockquote.poem::after{right:12px}
+blockquote.poem p{text-indent:0;margin:3px 0;font-size:15px;line-height:1.95}
+blockquote.poem strong{color:var(--cyan);font-size:16.5px;letter-spacing:.12em}
+.section-end{text-align:center;color:var(--text3);font-size:12px;margin-top:34px;letter-spacing:.35em}
+.back{position:fixed;right:26px;bottom:26px;z-index:90;display:block;width:46px;height:46px;line-height:44px;text-align:center;border-radius:50%;border:1px solid var(--border-cyan);background:var(--glass-strong);color:var(--cyan);text-decoration:none;font-size:18px;backdrop-filter:blur(12px);transition:.25s}
+.back:hover{background:var(--cyan);color:var(--deep);box-shadow:0 0 24px rgba(0,240,255,.5)}
+.foot{text-align:center;margin-top:66px;padding-top:24px;border-top:1px solid var(--border);font-size:12px;color:var(--text3);letter-spacing:.16em}
+#scrim{display:none}
+
+@media(max-width:1000px){
+  .hero{grid-template-columns:180px minmax(0,1fr)}
+  .chapter{padding:28px 22px 34px}
+}
+@media(max-width:820px){
+  #menuBtn{display:inline-flex}
+  .topbar{padding:0 14px;gap:12px}
+  .crumb{display:none}
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:66px;left:0;width:min(86vw,330px);height:calc(100vh - 66px);transform:translateX(-105%);transition:transform .28s ease;z-index:95}
+  body.sidebar-open .sidebar{transform:translateX(0)}
+  body.sidebar-open #scrim{display:block;position:fixed;inset:66px 0 0;background:rgba(0,0,0,.55);z-index:94}
+  .reader{padding:20px 15px 90px}
+  .hero{grid-template-columns:1fr;text-align:center;gap:20px}
+  .cover-card{max-width:230px;margin:0 auto}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .chapter{margin-top:32px;padding:24px 17px 30px}
+  .chapter p{font-size:16.5px;line-height:2;text-indent:1.8em}
+  .back{right:14px;bottom:14px}
+}
+
+/* ===== 防盗水印层 ===== */
+#wm-layer{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+.wm-tile{position:absolute;white-space:nowrap;transform:rotate(-24deg);transform-origin:0 0;
+  font-family:'Noto Serif SC',serif;font-weight:600;
+  color:rgba(0,240,255,.055);letter-spacing:.06em;
+  text-shadow:0 0 1px rgba(0,240,255,.05)}
+.wm-tile.wm-alt{color:rgba(232,205,150,.05)}
+/* 阅读区内更密一点的水印由JS按滚动区生成；此处为全屏底层平铺 */
+.wm-corner{position:fixed;right:16px;bottom:58px;z-index:91;pointer-events:none;
+  font-size:11px;letter-spacing:.08em;color:rgba(232,244,255,.28);text-align:right;line-height:1.6;
+  text-shadow:0 1px 4px rgba(0,0,0,.8)}
+@media(max-width:820px){
+  .wm-corner{right:10px;bottom:50px;font-size:10px}
+  .wm-tile{font-size:15px!important}
+}
+@media print{
+  #wm-layer{position:fixed;z-index:9999}
+  .wm-tile{color:rgba(0,0,0,.09)!important;text-shadow:none}
+  .wm-corner{color:rgba(0,0,0,.4)!important}
+  .topbar,.sidebar,.back,#scrim{display:none!important}
+  body{background:#fff;color:#000}
+}
+
+.note-wrap{max-width:920px;margin:0 auto;padding:34px 24px 80px}
+.note-hero{text-align:center;padding:38px 16px 30px;border-bottom:1px solid var(--border)}
+.note-hero .kicker{font-size:12px;letter-spacing:.3em;color:var(--cyan)}
+.note-hero h1{font-size:32px;letter-spacing:.22em;margin:14px 0 10px}
+.note-hero p{font-size:14px;color:var(--text2);line-height:2;max-width:680px;margin:0 auto}
+.note-hero .stamp{font-size:12px;color:var(--text3);margin-top:16px}
+.note-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:26px auto 34px;max-width:880px}
+.note-nav a{font-size:12px;color:var(--text2);text-decoration:none;border:1px solid var(--border);border-radius:6px;padding:4px 9px;background:var(--glass)}
+.note-nav a:hover{color:var(--cyan);border-color:var(--border-cyan)}
+.note-card{padding:22px 24px;margin:0 0 20px;background:var(--glass);border:1px solid var(--border);border-radius:12px;backdrop-filter:blur(8px)}
+.note-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.note-num{font-family:'Cinzel',serif;font-size:20px;color:var(--cyan);letter-spacing:.06em}
+.note-head h3{font-size:17px;font-weight:600;letter-spacing:.08em;color:var(--star)}
+.note-jump{margin-left:auto;font-size:12px;color:var(--text3);text-decoration:none}
+.note-jump:hover{color:var(--cyan)}
+.note-card blockquote.poem{margin:14px auto 12px;padding:14px 20px;max-width:560px}
+.note-card blockquote.poem::before,.note-card blockquote.poem::after{content:none}
+.note-card blockquote.poem p{font-size:14px;letter-spacing:.14em}
+.note-meta{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--text3);line-height:1.8;border-top:1px solid var(--border);padding-top:10px}
+.note-meta b{color:var(--cyan);font-weight:600}
+@media(max-width:640px){.note-hero h1{font-size:24px}.note-head h3{font-size:15px}.note-meta{font-size:12px}}
+</style>
+</head>
+<body id="top">
+<canvas id="universe"></canvas>
+<div class="ocean-gradient"></div>
+<div class="water-ripple"></div>
+<header class="topbar">
+  <button class="topbtn" id="menuBtn" aria-label="返回正文">← 正文</button>
+  <a class="brand" href="../../index.html">星海之境</a>
+  <div class="crumb"><a href="../../index.html">首页</a> / <a href="index.html">旧城春潮</a> / <b>章末笺</b></div>
+  <div class="spacer"></div>
+  <a class="topbtn" href="index.html">全书阅读 ↓</a>
+</header>
+<main class="note-wrap">
+  <header class="note-hero">
+    <div class="kicker">OCEAN OF STARS · 附 录</div>
+    <h1>章 末 笺</h1>
+    <p>《旧城春潮》六十九章，每章正文末附七绝一首：一二句钉该章具体的人、物、动作，第三句化兵法义理（纯家事章改落家里实事），第四句留余味。此页逐章列出七绝原文、所本兵法与意接古诗出处；兵法原句只作笺注，不进正文。</p>
+    <div class="stamp">定本更新 2026-12-25 · 去名化定本 · 章末七绝全编</div>
+  </header>
+  <nav class="note-nav"><a href="#note01">01</a><a href="#note02">02</a><a href="#note03">03</a><a href="#note04">04</a><a href="#note05">05</a><a href="#note06">06</a><a href="#note07">07</a><a href="#note08">08</a><a href="#note09">09</a><a href="#note10">10</a><a href="#note11">11</a><a href="#note12">12</a><a href="#note13">13</a><a href="#note14">14</a><a href="#note15">15</a><a href="#note16">16</a><a href="#note17">17</a><a href="#note18">18</a><a href="#note19">19</a><a href="#note20">20</a><a href="#note21">21</a><a href="#note22">22</a><a href="#note23">23</a><a href="#note24">24</a><a href="#note25">25</a><a href="#note26">26</a><a href="#note27">27</a><a href="#note28">28</a><a href="#note29">29</a><a href="#note30">30</a><a href="#note31">31</a><a href="#note32">32</a><a href="#note33">33</a><a href="#note34">34</a><a href="#note35">35</a><a href="#note36">36</a><a href="#note37">37</a><a href="#note38">38</a><a href="#note39">39</a><a href="#note40">40</a><a href="#note41">41</a><a href="#note42">42</a><a href="#note43">43</a><a href="#note44">44</a><a href="#note45">45</a><a href="#note46">46</a><a href="#note47">47</a><a href="#note48">48</a><a href="#note49">49</a><a href="#note50">50</a><a href="#note51">51</a><a href="#note52">52</a><a href="#note53">53</a><a href="#note54">54</a><a href="#note55">55</a><a href="#note56">56</a><a href="#note57">57</a><a href="#note58">58</a><a href="#note59">59</a><a href="#note60">60</a><a href="#note61">61</a><a href="#note62">62</a><a href="#note63">63</a><a href="#note64">64</a><a href="#note65">65</a><a href="#note66">66</a><a href="#note67">67</a><a href="#note68">68</a><a href="#note69">69</a></nav>
+<article class="note-card" id="note01">
+  <div class="note-head"><span class="note-num">01</span><h3>第01章　这片土地</h3><a class="note-jump" href="index.html#ch01">读本章 ↑</a></div>
+  <blockquote class="poem"><p>外头大河绕城过</p><p>里头群山围一城</p><p>山河先替人划界</p><p>炊烟续到这一生</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　地形·九地｜地形之助，人情之理</span><span><b>意接</b>　刘禹锡《乌衣巷》｜旧时王谢堂前燕，飞入寻常百姓家</span></div>
+</article>
+<article class="note-card" id="note02">
+  <div class="note-head"><span class="note-num">02</span><h3>第02章　路与门</h3><a class="note-jump" href="index.html#ch02">读本章 ↑</a></div>
+  <blockquote class="poem"><p>一条老路通城南</p><p>名单一页折三遍</p><p>先认清门再抬手</p><p>一户一户到跟前</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　始计｜多算胜，少算不胜</span><span><b>意接</b>　杜甫《春夜喜雨》｜随风潜入夜，润物细无声</span></div>
+</article>
+<article class="note-card" id="note03">
+  <div class="note-head"><span class="note-num">03</span><h3>第03章　腊月</h3><a class="note-jump" href="index.html#ch03">读本章 ↑</a></div>
+  <blockquote class="poem"><p>腊月街口踏雪看</p><p>讨论稿上改三番</p><p>未动先请街坊坐</p><p>封表赶在年根前</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　始计｜庙算</span><span><b>意接</b>　王安石《元日》｜千门万户曈曈日，总把新桃换旧符</span></div>
+</article>
+<article class="note-card" id="note04">
+  <div class="note-head"><span class="note-num">04</span><h3>第04章　正月二十</h3><a class="note-jump" href="index.html#ch04">读本章 ↑</a></div>
+  <blockquote class="poem"><p>启封那日水坑边</p><p>填错一栏又重填</p><p>门槛内外多一眼</p><p>几家心事落表前</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　始计｜多算胜，少算不胜</span><span><b>意接</b>　苏轼《题西林壁》｜横看成岭侧成峰，远近高低各不同</span></div>
+</article>
+<article class="note-card" id="note05">
+  <div class="note-head"><span class="note-num">05</span><h3>第05章　签与拆</h3><a class="note-jump" href="index.html#ch05">读本章 ↑</a></div>
+  <blockquote class="poem"><p>红纸贴在街口墙</p><p>三十天里一户量</p><p>先补后搬承诺在</p><p>七月底来门尽敞</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　作战｜兵贵胜，不贵久</span><span><b>意接</b>　杜甫《茅屋为秋风所破歌》｜安得广厦千万间，大庇天下寒士俱欢颜</span></div>
+</article>
+<article class="note-card" id="note06">
+  <div class="note-head"><span class="note-num">06</span><h3>第06章　向北十九户</h3><a class="note-jump" href="index.html#ch06">读本章 ↑</a></div>
+  <blockquote class="poem"><p>红线斜切过檐头</p><p>马扎蹲到暮色稠</p><p>十九家各有难处</p><p>一扇一扇敲门走</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　地形｜地形有通挂支隘险远</span><span><b>意接</b>　贾岛《寻隐者不遇》｜只在此山中，云深不知处</span></div>
+</article>
+<article class="note-card" id="note07">
+  <div class="note-head"><span class="note-num">07</span><h3>第07章　卷帘门那条街</h3><a class="note-jump" href="index.html#ch07">读本章 ↑</a></div>
+  <blockquote class="poem"><p>卷帘门落半条街</p><p>两副碗筷摆案前</p><p>三代门脸算得细</p><p>一千二换一门迁</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军争｜以患为利</span><span><b>意接</b>　刘禹锡《酬乐天扬州初逢席上见赠》｜沉舟侧畔千帆过，病树前头万木春</span></div>
+</article>
+<article class="note-card" id="note08">
+  <div class="note-head"><span class="note-num">08</span><h3>第08章　石头记</h3><a class="note-jump" href="index.html#ch08">读本章 ↑</a></div>
+  <blockquote class="poem"><p>清明前贴一纸书</p><p>一拳宽处让碑铺</p><p>兄妹三人商议定</p><p>新碑扶正坡上出</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九地｜人情之理，不可不察也</span><span><b>意接</b>　白居易《寒食野望吟》｜乌啼鹊噪昏乔木，清明寒食谁家哭</span></div>
+</article>
+<article class="note-card" id="note09">
+  <div class="note-head"><span class="note-num">09</span><h3>第09章　念经与和解</h3><a class="note-jump" href="index.html#ch09">读本章 ↑</a></div>
+  <blockquote class="poem"><p>半片药分两家吃</p><p>一盒点心凉在几</p><p>念完经才坐一桌</p><p>头一张里人坐齐</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　谋攻｜全胜为上</span><span><b>意接</b>　鲁迅《题三义塔》｜度尽劫波兄弟在，相逢一笑泯恩仇</span></div>
+</article>
+<article class="note-card" id="note10">
+  <div class="note-head"><span class="note-num">10</span><h3>第10章　借读与算盘</h3><a class="note-jump" href="index.html#ch10">读本章 ↑</a></div>
+  <blockquote class="poem"><p>算盘拨过医药费</p><p>馄饨摊前坐到黑</p><p>先让孩子有书念</p><p>一句实话抵千回</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　虚实｜避实而击虚</span><span><b>意接</b>　《论语·子路》｜言必信，行必果</span></div>
+</article>
+<article class="note-card" id="note11">
+  <div class="note-head"><span class="note-num">11</span><h3>第11章　老院</h3><a class="note-jump" href="index.html#ch11">读本章 ↑</a></div>
+  <blockquote class="poem"><p>鸽群旋过老院天</p><p>准考证压在桌沿</p><p>一封信拆开细看</p><p>账上写不下的难</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九变｜必杂于利害</span><span><b>意接</b>　《论语·颜渊》｜言忠信，行笃敬</span></div>
+</article>
+<article class="note-card" id="note12">
+  <div class="note-head"><span class="note-num">12</span><h3>第12章　深巷</h3><a class="note-jump" href="index.html#ch12">读本章 ↑</a></div>
+  <blockquote class="poem"><p>两级台阶卡住门</p><p>门框铅笔一道深</p><p>巷窄先量再开口</p><p>坐在地上不肯进</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　地形｜地形有隘者、险者</span><span><b>意接</b>　常建《题破山寺后禅院》｜曲径通幽处，禅房花木深</span></div>
+</article>
+<article class="note-card" id="note13">
+  <div class="note-head"><span class="note-num">13</span><h3>第13章　松口</h3><a class="note-jump" href="index.html#ch13">读本章 ↑</a></div>
+  <blockquote class="poem"><p>笔尖一勾洇成斑</p><p>十一趟门第几番</p><p>先把自家笔端稳</p><p>尺子端平人自安</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军形｜先为不可胜</span><span><b>意接</b>　苏轼《定风波》｜莫听穿林打叶声，何妨吟啸且徐行</span></div>
+</article>
+<article class="note-card" id="note14">
+  <div class="note-head"><span class="note-num">14</span><h3>第14章　佛堂与体面</h3><a class="note-jump" href="index.html#ch14">读本章 ↑</a></div>
+  <blockquote class="poem"><p>佛堂不动灰不扬</p><p>三百二十根椽长</p><p>尺子量房不量脸</p><p>留他体面进新堂</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九地｜人情之理</span><span><b>意接</b>　《论语·乡党》｜伤人乎，不问马</span></div>
+</article>
+<article class="note-card" id="note15">
+  <div class="note-head"><span class="note-num">15</span><h3>第15章　井沿石与秤</h3><a class="note-jump" href="index.html#ch15">读本章 ↑</a></div>
+  <blockquote class="poem"><p>秤星磨白三字准</p><p>两家不来认石心</p><p>尺子是正秤是奇</p><p>石头替人记旧深</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　兵势｜以正合，以奇胜</span><span><b>意接</b>　李白《赠汪伦》｜桃花潭水深千尺，不及汪伦送我情</span></div>
+</article>
+<article class="note-card" id="note16">
+  <div class="note-head"><span class="note-num">16</span><h3>第16章　老槐树底下那条街敲门</h3><a class="note-jump" href="index.html#ch16">读本章 ↑</a></div>
+  <blockquote class="poem"><p>老槐影里门重开</p><p>修伞人挑担过来</p><p>见人落泪先收尺</p><p>城东新屋点灯台</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　虚实｜避实而击虚</span><span><b>意接</b>　刘禹锡《西塞山怀古》｜人世几回伤往事，山形依旧枕寒流</span></div>
+</article>
+<article class="note-card" id="note17">
+  <div class="note-head"><span class="note-num">17</span><h3>第17章　路网</h3><a class="note-jump" href="index.html#ch17">读本章 ↑</a></div>
+  <blockquote class="poem"><p>图纸摊开压玻璃</p><p>六平米差争未已</p><p>不替谁把话拍板</p><p>最后一盏灯亮起</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　行军｜兵非益多也，惟无武进</span><span><b>意接</b>　陆游《冬夜读书示子聿》｜纸上得来终觉浅，绝知此事要躬行</span></div>
+</article>
+<article class="note-card" id="note18">
+  <div class="note-head"><span class="note-num">18</span><h3>第18章　城外那座老道观</h3><a class="note-jump" href="index.html#ch18">读本章 ↑</a></div>
+  <blockquote class="poem"><p>露天电影散场后</p><p>搬家饭凉在灶头</p><p>先寻人再销旧账</p><p>道观檐下灯未收</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军争｜以迂为直</span><span><b>意接</b>　辛弃疾《青玉案·元夕》｜众里寻他千百度，蓦然回首，那人却在，灯火阑珊处</span></div>
+</article>
+<article class="note-card" id="note19">
+  <div class="note-head"><span class="note-num">19</span><h3>第19章　香火钱</h3><a class="note-jump" href="index.html#ch19">读本章 ↑</a></div>
+  <blockquote class="poem"><p>九亩地头青烟绕</p><p>新庙檐下添把茅</p><p>钱数能核香难量</p><p>通车那夜未停烧</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九地｜人情之理</span><span><b>意接</b>　范成大《四时田园杂兴》｜社下烧钱鼓似雷，日斜扶得醉翁回</span></div>
+</article>
+<article class="note-card" id="note20">
+  <div class="note-head"><span class="note-num">20</span><h3>第20章　城西的菜地</h3><a class="note-jump" href="index.html#ch20">读本章 ↑</a></div>
+  <blockquote class="poem"><p>大棚薄膜掀开早</p><p>婚纱照压旧桌角</p><p>出嫁女地照样登</p><p>石磨不挪槐不倒</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九地｜人情之理</span><span><b>意接</b>　陶渊明《归园田居》｜种豆南山下，草盛豆苗稀</span></div>
+</article>
+<article class="note-card" id="note21">
+  <div class="note-head"><span class="note-num">21</span><h3>第21章　看地</h3><a class="note-jump" href="index.html#ch21">读本章 ↑</a></div>
+  <blockquote class="poem"><p>沟坎弯弯逐一数</p><p>捧起一把田边尘</p><p>表格封得住亩分</p><p>封不住地下的根</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　行军｜相敌</span><span><b>意接</b>　白居易《赋得古原草送别》｜野火烧不尽，春风吹又生</span></div>
+</article>
+<article class="note-card" id="note22">
+  <div class="note-head"><span class="note-num">22</span><h3>第22章　夜里的树苗</h3><a class="note-jump" href="index.html#ch22">读本章 ↑</a></div>
+  <blockquote class="poem"><p>夜里移苗排成行</p><p>一绳弹出行距长</p><p>公告贴出线已定</p><p>一行小字留纸上</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军形｜先为不可胜</span><span><b>意接</b>　《孟子·离娄上》｜不以规矩，不能成方圆</span></div>
+</article>
+<article class="note-card" id="note23">
+  <div class="note-head"><span class="note-num">23</span><h3>第23章　清明前的坟</h3><a class="note-jump" href="index.html#ch23">读本章 ↑</a></div>
+  <blockquote class="poem"><p>罗盘针在坡上颤</p><p>薅锄一袋土归山</p><p>先问活人怕哪头</p><p>公告赶在清明前</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九地｜人情之理；军争｜以患为利</span><span><b>意接</b>　杜牧《清明》｜清明时节雨纷纷，路上行人欲断魂</span></div>
+</article>
+<article class="note-card" id="note24">
+  <div class="note-head"><span class="note-num">24</span><h3>第24章　口罩下的门</h3><a class="note-jump" href="index.html#ch24">读本章 ↑</a></div>
+  <blockquote class="poem"><p>塑料布盖住房角</p><p>电话隔着屏幕聊</p><p>路断账不能断线</p><p>阳台小灶火苗摇</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九变｜通于九变之利</span><span><b>意接</b>　李商隐《夜雨寄北》｜何当共剪西窗烛，却话巴山夜雨时</span></div>
+</article>
+<article class="note-card" id="note25">
+  <div class="note-head"><span class="note-num">25</span><h3>第25章　东边坡上的村子</h3><a class="note-jump" href="index.html#ch25">读本章 ↑</a></div>
+  <blockquote class="poem"><p>草料味漫过河沟</p><p>三头牛分在两头</p><p>牛不是纸上的数</p><p>隔着二里还闻够</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　行军｜相敌</span><span><b>意接</b>　范成大《四时田园杂兴》｜童孙未解供耕织，也傍桑阴学种瓜</span></div>
+</article>
+<article class="note-card" id="note26">
+  <div class="note-head"><span class="note-num">26</span><h3>第26章　社保名额</h3><a class="note-jump" href="index.html#ch26">读本章 ↑</a></div>
+  <blockquote class="poem"><p>红绳系着一张卡</p><p>印纹细看差半纱</p><p>三本账里最易漏</p><p>一碗寿面热气发</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军形｜先为不可胜</span><span><b>意接</b>　李绅《悯农》｜谁知盘中餐，粒粒皆辛苦</span></div>
+</article>
+<article class="note-card" id="note27">
+  <div class="note-head"><span class="note-num">27</span><h3>第27章　回迁前夜</h3><a class="note-jump" href="index.html#ch27">读本章 ↑</a></div>
+  <blockquote class="poem"><p>长条桌上材料齐</p><p>巷子半句胜千纸</p><p>法认血缘不认手</p><p>交房前夜灯照壁</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　用间｜知彼之情</span><span><b>意接</b>　白居易《放言》｜试玉要烧三日满，辨材须待七年期</span></div>
+</article>
+<article class="note-card" id="note28">
+  <div class="note-head"><span class="note-num">28</span><h3>第28章　回迁选房</h3><a class="note-jump" href="index.html#ch28">读本章 ↑</a></div>
+  <blockquote class="poem"><p>顺序卡攥在手里</p><p>两户自愿换门址</p><p>差几平米不争了</p><p>一盏一盏灯亮起</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　兵势｜以正合，以奇胜</span><span><b>意接</b>　白居易《钱塘湖春行》｜几处早莺争暖树，谁家新燕啄春泥</span></div>
+</article>
+<article class="note-card" id="note29">
+  <div class="note-head"><span class="note-num">29</span><h3>第29章　乔迁报喜</h3><a class="note-jump" href="index.html#ch29">读本章 ↑</a></div>
+  <blockquote class="poem"><p>旧门牌揣进兜里</p><p>追着箱子过巷西</p><p>门里日子门外证</p><p>一碗面香带旧气</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九地｜人情之理</span><span><b>意接</b>　孟浩然《过故人庄》｜故人具鸡黍，邀我至田家</span></div>
+</article>
+<article class="note-card" id="note30">
+  <div class="note-head"><span class="note-num">30</span><h3>第30章　过继来的闺女</h3><a class="note-jump" href="index.html#ch30">读本章 ↑</a></div>
+  <blockquote class="poem"><p>底册一行过继字</p><p>两笔账摆长桌齐</p><p>调解书签人未认</p><p>钱到账上字仍疑</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　谋攻｜全胜为上（反衬）</span><span><b>意接</b>　白居易《燕诗示刘叟》｜思尔为雏日，高飞背母时</span></div>
+</article>
+<article class="note-card" id="note31">
+  <div class="note-head"><span class="note-num">31</span><h3>第31章　无头将军</h3><a class="note-jump" href="index.html#ch31">读本章 ↑</a></div>
+  <blockquote class="poem"><p>庙巷泥塑补了首</p><p>围挡退开老槐留</p><p>先把活人安顿好</p><p>茶缸一举声未休</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九地｜人情之理</span><span><b>意接</b>　杜甫《蜀相》｜出师未捷身先死，长使英雄泪满襟</span></div>
+</article>
+<article class="note-card" id="note32">
+  <div class="note-head"><span class="note-num">32</span><h3>第32章　最后一户</h3><a class="note-jump" href="index.html#ch32">读本章 ↑</a></div>
+  <blockquote class="poem"><p>协议三撕纸边毛</p><p>一纸通知压炕梢</p><p>一束花递到怀里</p><p>花瓣夹进协议角</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　兵势｜节如发机</span><span><b>意接</b>　杜牧《赠别》｜蜡烛有心还惜别，替人垂泪到天明</span></div>
+</article>
+<article class="note-card" id="note33">
+  <div class="note-head"><span class="note-num">33</span><h3>第33章　那笔补偿</h3><a class="note-jump" href="index.html#ch33">读本章 ↑</a></div>
+  <blockquote class="poem"><p>新规上墙墨未干</p><p>笔尖停在那一栏</p><p>多问一句线才清</p><p>航拍图前不肯瞒</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军形｜先为不可胜</span><span><b>意接</b>　朱熹《观书有感》｜问渠那得清如许？为有源头活水来</span></div>
+</article>
+<article class="note-card" id="note34">
+  <div class="note-head"><span class="note-num">34</span><h3>第34章　五号</h3><a class="note-jump" href="index.html#ch34">读本章 ↑</a></div>
+  <blockquote class="poem"><p>六瓶见底无人语</p><p>三人各抱心头绪</p><p>一牌递出三松手</p><p>门不须推人自去</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　谋攻｜上兵伐谋</span><span><b>意接</b>　—（兵法自足，不另配诗）</span></div>
+</article>
+<article class="note-card" id="note35">
+  <div class="note-head"><span class="note-num">35</span><h3>第35章　雪夜启动</h3><a class="note-jump" href="index.html#ch35">读本章 ↑</a></div>
+  <blockquote class="poem"><p>雪路压平年初六</p><p>一桌酒散夜深后</p><p>疙瘩画在纸上解</p><p>十一点上灯未收</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军争｜以迂为直</span><span><b>意接</b>　白居易《问刘十九》｜晚来天欲雪，能饮一杯无</span></div>
+</article>
+<article class="note-card" id="note36">
+  <div class="note-head"><span class="note-num">36</span><h3>第36章　家事·开春</h3><a class="note-jump" href="index.html#ch36">读本章 ↑</a></div>
+  <blockquote class="poem"><p>接站时风还带雪</p><p>锅里添水又添叶</p><p>潞渊进门喊一声</p><p>一桌接风人未歇</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　家事（不配兵法，第三句落家里实事）</span><span><b>意接</b>　孟郊《游子吟》｜谁言寸草心，报得三春晖</span></div>
+</article>
+<article class="note-card" id="note37">
+  <div class="note-head"><span class="note-num">37</span><h3>第37章　长远主意</h3><a class="note-jump" href="index.html#ch37">读本章 ↑</a></div>
+  <blockquote class="poem"><p>冰箱贴上表格纸</p><p>三处门槛都问及</p><p>趁他清楚先定下</p><p>老院窗前日头低</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九变｜有备无患</span><span><b>意接</b>　《诗经·小雅·蓼莪》｜父兮生我，母兮鞠我</span></div>
+</article>
+<article class="note-card" id="note38">
+  <div class="note-head"><span class="note-num">38</span><h3>第38章　还账</h3><a class="note-jump" href="index.html#ch38">读本章 ↑</a></div>
+  <blockquote class="poem"><p>十三年前三千块</p><p>一笔一笔对旧债</p><p>他认得账不认人</p><p>还清才肯放下怀</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　行军｜素行教民</span><span><b>意接</b>　《论语·学而》｜与朋友交而不信乎</span></div>
+</article>
+<article class="note-card" id="note39">
+  <div class="note-head"><span class="note-num">39</span><h3>第39章　喘口气</h3><a class="note-jump" href="index.html#ch39">读本章 ↑</a></div>
+  <blockquote class="poem"><p>针尖扎破指尖血</p><p>灶前站到日头斜</p><p>看护的人也要歇</p><p>回来那晚灯先灭</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　家事（不配兵法）</span><span><b>意接</b>　—（家事自足）</span></div>
+</article>
+<article class="note-card" id="note40">
+  <div class="note-head"><span class="note-num">40</span><h3>第40章　南门里那片的二期</h3><a class="note-jump" href="index.html#ch40">读本章 ↑</a></div>
+  <blockquote class="poem"><p>绿漆信箱挂墙根</p><p>邮戳翻到旧年份</p><p>一纸旧戳替人证</p><p>放线那日风正温</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　用间｜知彼之情</span><span><b>意接</b>　杜甫《春望》｜烽火连三月，家书抵万金</span></div>
+</article>
+<article class="note-card" id="note41">
+  <div class="note-head"><span class="note-num">41</span><h3>第41章　西片区</h3><a class="note-jump" href="index.html#ch41">读本章 ↑</a></div>
+  <blockquote class="poem"><p>相馆暗房红灯低</p><p>隔着玻璃递一纸</p><p>墙里墙外话要通</p><p>一缸金鱼还在池</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　用间｜知彼之情</span><span><b>意接</b>　王维《相思》｜红豆生南国，春来发几枝</span></div>
+</article>
+<article class="note-card" id="note42">
+  <div class="note-head"><span class="note-num">42</span><h3>第42章　老房本与一锅面</h3><a class="note-jump" href="index.html#ch42">读本章 ↑</a></div>
+  <blockquote class="poem"><p>窗台调料包未拆</p><p>一锅热面端上来</p><p>老房本上四类错</p><p>两本账并窗台排</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九地｜人情之理</span><span><b>意接</b>　杜甫《赠卫八处士》｜夜雨剪春韭，新炊间黄粱</span></div>
+</article>
+<article class="note-card" id="note43">
+  <div class="note-head"><span class="note-num">43</span><h3>第43章　公平秤</h3><a class="note-jump" href="index.html#ch43">读本章 ↑</a></div>
+  <blockquote class="poem"><p>一杆旧秤挂墙上</p><p>二十三印按成双</p><p>政策是正秤是奇</p><p>秤星亮后买卖长</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　兵势｜以正合，以奇胜</span><span><b>意接</b>　《论语·季氏》｜不患寡而患不均</span></div>
+</article>
+<article class="note-card" id="note44">
+  <div class="note-head"><span class="note-num">44</span><h3>第44章　一千二百万</h3><a class="note-jump" href="index.html#ch44">读本章 ↑</a></div>
+  <blockquote class="poem"><p>六步留痕步步实</p><p>门牌底下胶带齐</p><p>先立自身方等起</p><p>追来攥皱那张纸</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军形｜先为不可胜</span><span><b>意接</b>　《论语·为政》｜从心所欲，不逾矩</span></div>
+</article>
+<article class="note-card" id="note45">
+  <div class="note-head"><span class="note-num">45</span><h3>第45章　回访养猪场</h3><a class="note-jump" href="index.html#ch45">读本章 ↑</a></div>
+  <blockquote class="poem"><p>圈门口站一铲料</p><p>黑疙瘩尾巴摇摇</p><p>钱足未必接得住</p><p>一铲一铲拨水槽</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　谋攻｜全胜为上（反衬）</span><span><b>意接</b>　《诗经·王风·君子于役》｜鸡栖于埘，日之夕矣，羊牛下来</span></div>
+</article>
+<article class="note-card" id="note46">
+  <div class="note-head"><span class="note-num">46</span><h3>第46章　老城西边片区</h3><a class="note-jump" href="index.html#ch46">读本章 ↑</a></div>
+  <blockquote class="poem"><p>视频暂停在牌前</p><p>三格草稿摊桌沿</p><p>绕道学理不搬数</p><p>他山之石屋里搬</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军争｜以迂为直，以患为利</span><span><b>意接</b>　《诗经·小雅·鹤鸣》｜他山之石，可以攻玉</span></div>
+</article>
+<article class="note-card" id="note47">
+  <div class="note-head"><span class="note-num">47</span><h3>第47章　老院回声</h3><a class="note-jump" href="index.html#ch47">读本章 ↑</a></div>
+  <blockquote class="poem"><p>搪瓷缸搁在桌边</p><p>坐着听他慢慢谈</p><p>先听人把话说透</p><p>缸子收好一纸摊</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　用间｜知彼之情</span><span><b>意接</b>　《论语·卫灵公》｜躬自厚而薄责于人</span></div>
+</article>
+<article class="note-card" id="note48">
+  <div class="note-head"><span class="note-num">48</span><h3>第48章　鸡场</h3><a class="note-jump" href="index.html#ch48">读本章 ↑</a></div>
+  <blockquote class="poem"><p>一楼小院二十鸡</p><p>喜帖压在窗台底</p><p>一棚鸡供一个娃</p><p>旧日子留着没移</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九地｜人情之理</span><span><b>意接</b>　杨万里《宿新市徐公店》｜篱落疏疏一径深，树头新绿未成阴</span></div>
+</article>
+<article class="note-card" id="note49">
+  <div class="note-head"><span class="note-num">49</span><h3>第49章　朝向与开箱</h3><a class="note-jump" href="index.html#ch49">读本章 ↑</a></div>
+  <blockquote class="poem"><p>卷尺量过半米墙</p><p>窗朝南面进光长</p><p>半米差的是朝向</p><p>一截铅笔压箱旁</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　地形｜地形者，兵之助也</span><span><b>意接</b>　王安石《泊船瓜洲》｜春风又绿江南岸，明月何时照我还</span></div>
+</article>
+<article class="note-card" id="note50">
+  <div class="note-head"><span class="note-num">50</span><h3>第50章　南边坊市的路口老牌子</h3><a class="note-jump" href="index.html#ch50">读本章 ↑</a></div>
+  <blockquote class="poem"><p>老汤气先扑门脸</p><p>匾额摘下靠墙边</p><p>三笔账里分能补</p><p>挂回牌子汤又添</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九变｜必杂于利害</span><span><b>意接</b>　李白《客中行》｜兰陵美酒郁金香，玉碗盛来琥珀光</span></div>
+</article>
+<article class="note-card" id="note51">
+  <div class="note-head"><span class="note-num">51</span><h3>第51章　老城南门戏箱</h3><a class="note-jump" href="index.html#ch51">读本章 ↑</a></div>
+  <blockquote class="poem"><p>樟木箱锁铜未锈</p><p>工尺谱摊桌角头</p><p>为一屋子戏改图</p><p>一屋子戏有了收</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九变｜必杂于利害；军争｜以迂为直</span><span><b>意接</b>　杜甫《江南逢李龟年》｜岐王宅里寻常见，崔九堂前几度闻</span></div>
+</article>
+<article class="note-card" id="note52">
+  <div class="note-head"><span class="note-num">52</span><h3>第52章　送潞渊上高一</h3><a class="note-jump" href="index.html#ch52">读本章 ↑</a></div>
+  <blockquote class="poem"><p>三遍收拾他嫌多</p><p>六人宿舍不待我</p><p>接过纸袋先抬脚</p><p>往后一程自己过</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　家事（不配兵法，第三句落家里实事）</span><span><b>意接</b>　李商隐｜桐花万里丹山路，雏凤清于老凤声</span></div>
+</article>
+<article class="note-card" id="note53">
+  <div class="note-head"><span class="note-num">53</span><h3>第53章　上楼</h3><a class="note-jump" href="index.html#ch53">读本章 ↑</a></div>
+  <blockquote class="poem"><p>布包拎上楼梯去</p><p>楼道味儿慢慢熟</p><p>一纸公约管不到</p><p>空屋留给鸽子住</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　行军｜令之以文，齐之以武</span><span><b>意接</b>　晏殊《浣溪沙》｜无可奈何花落去，似曾相识燕归来</span></div>
+</article>
+<article class="note-card" id="note54">
+  <div class="note-head"><span class="note-num">54</span><h3>第54章　老街信箱</h3><a class="note-jump" href="index.html#ch54">读本章 ↑</a></div>
+  <blockquote class="poem"><p>雨后八号漆重刷</p><p>铜牌擦亮挂楼下</p><p>信先上楼人可找</p><p>扫帚把儿靠窗纱</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军形｜先为不可胜</span><span><b>意接</b>　王湾《次北固山下》｜乡书何处达？归雁洛阳边</span></div>
+</article>
+<article class="note-card" id="note55">
+  <div class="note-head"><span class="note-num">55</span><h3>第55章　澡堂</h3><a class="note-jump" href="index.html#ch55">读本章 ↑</a></div>
+  <blockquote class="poem"><p>水汽熏黄旧墙砖</p><p>围裙叠好压炉沿</p><p>最后一炉烧干净</p><p>牌子摘下挂门边</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　火攻｜合于利而动，不合于利而止</span><span><b>意接</b>　钱起《省试湘灵鼓瑟》｜曲终人不见，江上数峰青</span></div>
+</article>
+<article class="note-card" id="note56">
+  <div class="note-head"><span class="note-num">56</span><h3>第56章　开箱八个月</h3><a class="note-jump" href="index.html#ch56">读本章 ↑</a></div>
+  <blockquote class="poem"><p>冬月八号开箱看</p><p>一缸六鱼水仍满</p><p>隔了八月仍记挂</p><p>多配一把钥匙悬</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　用间｜知彼之情</span><span><b>意接</b>　《诗经·大雅·荡》｜靡不有初，鲜克有终</span></div>
+</article>
+<article class="note-card" id="note57">
+  <div class="note-head"><span class="note-num">57</span><h3>第57章　厂史墙</h3><a class="note-jump" href="index.html#ch57">读本章 ↑</a></div>
+  <blockquote class="poem"><p>三十七张照片黄</p><p>刮刀搁在旧机箱</p><p>留一堵墙给来处</p><p>合影重挂旧年光</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军形｜先为不可胜</span><span><b>意接</b>　苏轼《念奴娇·赤壁怀古》｜大江东去，浪淘尽，千古风流人物</span></div>
+</article>
+<article class="note-card" id="note58">
+  <div class="note-head"><span class="note-num">58</span><h3>第58章　锉刀</h3><a class="note-jump" href="index.html#ch58">读本章 ↑</a></div>
+  <blockquote class="poem"><p>铁盒摊开旧锁芯</p><p>老花镜压铁盒沉</p><p>配错一把寻两层</p><p>六平米里手艺存</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　兵势｜择人而任势</span><span><b>意接</b>　贾岛《剑客》｜十年磨一剑，霜刃未曾试</span></div>
+</article>
+<article class="note-card" id="note59">
+  <div class="note-head"><span class="note-num">59</span><h3>第59章　家事·回信</h3><a class="note-jump" href="index.html#ch59">读本章 ↑</a></div>
+  <blockquote class="poem"><p>宿舍寄来一封信</p><p>父亲回字歪又沉</p><p>绿箱搁在窗台稳</p><p>报修单压两旬深</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　家事（不配兵法）</span><span><b>意接</b>　岑参《逢入京使》｜马上相逢无纸笔，凭君传语报平安</span></div>
+</article>
+<article class="note-card" id="note60">
+  <div class="note-head"><span class="note-num">60</span><h3>第60章　那盏灯</h3><a class="note-jump" href="index.html#ch60">读本章 ↑</a></div>
+  <blockquote class="poem"><p>腊月先不提签字</p><p>先拧楼道那盏灯</p><p>最硬的账先不碰</p><p>灯亮了才坐得拢</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　虚实｜避实而击虚</span><span><b>意接</b>　—（兵法自足，不另配诗）</span></div>
+</article>
+<article class="note-card" id="note61">
+  <div class="note-head"><span class="note-num">61</span><h3>第61章　各有各的理</h3><a class="note-jump" href="index.html#ch61">读本章 ↑</a></div>
+  <blockquote class="poem"><p>一摞材料半人高</p><p>三签三撕气未消</p><p>账上的理按政策</p><p>人安顿后闹自饶</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九变｜必杂于利害</span><span><b>意接</b>　《论语·子路》｜君子和而不同</span></div>
+</article>
+<article class="note-card" id="note62">
+  <div class="note-head"><span class="note-num">62</span><h3>第62章　年关</h3><a class="note-jump" href="index.html#ch62">读本章 ↑</a></div>
+  <blockquote class="poem"><p>接站兜里两鸡蛋</p><p>老街走罢雪未残</p><p>小年后头不排活</p><p>明早八点再开关</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　火攻｜合于利而动，不合于利而止</span><span><b>意接</b>　苏轼《守岁》｜儿童强不睡，相守夜欢哗</span></div>
+</article>
+<article class="note-card" id="note63">
+  <div class="note-head"><span class="note-num">63</span><h3>第63章　接着量</h3><a class="note-jump" href="index.html#ch63">读本章 ↑</a></div>
+  <blockquote class="poem"><p>门框刻着那个渊</p><p>城东旧门松了栓</p><p>一截秃笔交到手</p><p>门松自有人来管</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　兵势｜择人而任势</span><span><b>意接</b>　杜甫《戏为六绝句》｜庾信文章老更成，凌云健笔意纵横</span></div>
+</article>
+<article class="note-card" id="note64">
+  <div class="note-head"><span class="note-num">64</span><h3>第64章　志向</h3><a class="note-jump" href="index.html#ch64">读本章 ↑</a></div>
+  <blockquote class="poem"><p>公示栏前哈气白</p><p>兜底一句写下来</p><p>位子有边路无尽</p><p>铅笔传到第四代</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　兵势｜择人而任势</span><span><b>意接</b>　龚自珍《己亥杂诗》｜落红不是无情物，化作春泥更护花</span></div>
+</article>
+<article class="note-card" id="note65">
+  <div class="note-head"><span class="note-num">65</span><h3>第65章　回访闭环</h3><a class="note-jump" href="index.html#ch65">读本章 ↑</a></div>
+  <blockquote class="poem"><p>复印件边磨起毛</p><p>坡道房前扶一遭</p><p>左手按住右手抖</p><p>六百纸条换手交</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　军形｜先为不可胜</span><span><b>意接</b>　《论语·子路》｜言必信，行必果</span></div>
+</article>
+<article class="note-card" id="note66">
+  <div class="note-head"><span class="note-num">66</span><h3>第66章　整旧档</h3><a class="note-jump" href="index.html#ch66">读本章 ↑</a></div>
+  <blockquote class="poem"><p>四本账并排摊开</p><p>铁皮盒里零碎摆</p><p>表外另附一页纸</p><p>父亲那页补上来</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　九变｜有备无患</span><span><b>意接</b>　—（旧档自足）</span></div>
+</article>
+<article class="note-card" id="note67">
+  <div class="note-head"><span class="note-num">67</span><h3>第67章　过年</h3><a class="note-jump" href="index.html#ch67">读本章 ↑</a></div>
+  <blockquote class="poem"><p>一桌饭摆旧桌面</p><p>福袋压住那道线</p><p>儿子讲物理受力</p><p>初一早上灯还暖</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　家事（不配兵法）</span><span><b>意接</b>　高适《除夜作》｜故乡今夜思千里，霜鬓明朝又一年</span></div>
+</article>
+<article class="note-card" id="note68">
+  <div class="note-head"><span class="note-num">68</span><h3>第68章　一支铅笔</h3><a class="note-jump" href="index.html#ch68">读本章 ↑</a></div>
+  <blockquote class="poem"><p>红灯笼摞在墙根</p><p>别问房来先问人</p><p>一户一户笨功夫</p><p>铅笔头夹进旧本</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　行军｜素行教民；兵势｜择人而任势</span><span><b>意接</b>　《论语·里仁》｜君子欲讷于言而敏于行</span></div>
+</article>
+<article class="note-card" id="note69">
+  <div class="note-head"><span class="note-num">69</span><h3>第69章　红线·脚印</h3><a class="note-jump" href="index.html#ch69">读本章 ↑</a></div>
+  <blockquote class="poem"><p>旧图上红线压树</p><p>蓝线留井也留人</p><p>笔轻落下一座城</p><p>雪地留下一串痕</p></blockquote>
+  <div class="note-meta"><span><b>所本</b>　火攻｜安国全军</span><span><b>意接</b>　苏轼《和子由渑池怀旧》｜人生到处知何似，应似飞鸿踏雪泥</span></div>
+</article>
+  <div class="foot">旧城春潮 · 城市更新洪流之下<br>星海之境 · 为这个时代留下自己的脚印<br><a href="index.html" style="color:var(--cyan)">返回正文 ↑</a></div>
+</main>
+<a class="back" href="#top" title="返回顶部">↑</a>
+<script>
+(function(){
+  const c=document.getElementById('universe'),x=c.getContext('2d');
+  let w,h,stars=[],shoot=null;
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;stars=[];const n=Math.min(240,Math.floor(w*h/6500));for(let i=0;i<n;i++)stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.3,a:Math.random(),s:Math.random()*.018+.004});}
+  function loop(){
+    x.clearRect(0,0,w,h);
+    for(const s of stars){s.a+=s.s;if(s.a>1||s.a<0)s.s=-s.s;x.globalAlpha=Math.abs(s.a);x.fillStyle='#e8f4ff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();}
+    x.globalAlpha=1;
+    if(!shoot&&Math.random()<.0022)shoot={x:Math.random()*w*.55,y:Math.random()*h*.38,l:0};
+    if(shoot){shoot.l++;const g=x.createLinearGradient(shoot.x+shoot.l*7,shoot.y+shoot.l*3.5,shoot.x+shoot.l*7-150,shoot.y+shoot.l*3.5-75);g.addColorStop(0,'rgba(0,240,255,.75)');g.addColorStop(1,'rgba(0,240,255,0)');x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(shoot.x+shoot.l*7,shoot.y+shoot.l*3.5);x.lineTo(shoot.x+shoot.l*7-150,shoot.y+shoot.l*3.5-75);x.stroke();if(shoot.l>85)shoot=null;}
+    requestAnimationFrame(loop);
+  }
+  rs();addEventListener('resize',rs);loop();
+})();
+(function(){
+  const box=document.getElementById('tocList');
+  box.addEventListener('click',function(e){
+    const t=e.target.closest('.toc-toggle');
+    if(t){e.preventDefault();const item=t.closest('.toc-item');item.classList.toggle('open');t.setAttribute('aria-expanded',item.classList.contains('open')?'true':'false');}
+  });
+  const q=document.getElementById('tocSearch'),empty=document.getElementById('tocEmpty');
+  q.addEventListener('input',function(){
+    const v=q.value.trim().toLowerCase();let shown=0;
+    document.querySelectorAll('.toc-item').forEach(function(li){
+      const hit=!v||li.textContent.toLowerCase().indexOf(v)>=0;
+      li.style.display=hit?'':'none';if(hit)shown++;
+    });
+    document.querySelectorAll('.toc-vol').forEach(function(h){
+      const group=h.nextElementSibling,vis=[];
+      let el=group;
+      while(el&&!el.classList.contains('toc-vol')){
+        if(el.classList.contains('toc-item')&&el.style.display!=='none')vis.push(el);
+        el=el.nextElementSibling;
+      }
+      h.style.display=(!v||vis.length)?'':'none';
+    });
+    empty.style.display=shown?'none':'block';
+  });
+  const links={};
+  document.querySelectorAll('.toc-link[data-ch]').forEach(function(a){links[+a.dataset.ch]=a.parentElement;});
+  const obs=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting)return;
+      const n=+en.target.dataset.ch;
+      for(const k in links)links[k].classList.toggle('active',+k===n);
+    });
+  },{rootMargin:'-80px 0px -68% 0px'});
+  document.querySelectorAll('.chapter').forEach(function(s){obs.observe(s);});
+  const bar=document.getElementById('progress');
+  function prog(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';}
+  addEventListener('scroll',prog,{passive:true});prog();
+  document.getElementById('menuBtn').addEventListener('click',function(){document.body.classList.toggle('sidebar-open');});
+  document.getElementById('scrim').addEventListener('click',function(){document.body.classList.remove('sidebar-open');});
+  document.querySelectorAll('.toc-link,.toc-sections a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('sidebar-open');});});
+})();
+/* ===== 防盗水印：全屏斜向平铺 + 复制尾巴 ===== */
+(function(){
+  var layer=document.getElementById('wm-layer');
+  if(!layer)return;
+  var marks=['旧城春潮 · 潞大成 著','星海之境 · 保留所有权利','fishsea1984.github.io','© 潞大成 · 城市更新洪流之下'];
+  function tile(){
+    layer.innerHTML='';
+    var W=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
+    var H=Math.max(document.documentElement.clientHeight,window.innerHeight||0);
+    var span=340, rows=Math.ceil((H+W)/120)+4, cols=Math.ceil(W/span)+4;
+    var idx=0;
+    for(var r=-2;r<rows;r++){
+      for(var c=-2;c<cols;c++){
+        var s=document.createElement('span');
+        s.className='wm-tile'+((r+c)%2?' wm-alt':'');
+        s.textContent=marks[idx%marks.length];idx++;
+        s.style.left=(c*span+(r%2)*(span/2))+'px';
+        s.style.top=(r*120)+'px';
+        s.style.fontSize='14px';
+        layer.appendChild(s);
+      }
+    }
+  }
+  tile();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(tile,200);});
+  /* 复制正文时追加出处，转载粘贴自带来源 */
+  document.addEventListener('copy',function(e){
+    var sel=window.getSelection&&window.getSelection().toString().trim();
+    if(!sel||sel.length<12)return;
+    if(!e.clipboardData)return;
+    e.clipboardData.setData('text/plain',sel+'\n\n—— 本文摘自《旧城春潮·城市更新洪流之下》　潞大成 著\n原文：https://fishsea1984.github.io/ocean-stars/book/oldcity-springtide/index.html');
+    e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
